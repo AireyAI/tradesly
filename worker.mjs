@@ -1,4 +1,5 @@
-import { LAUNCH, isLaunchPostcode, isLaunchOutward } from './launch-config.mjs';
+import { LAUNCH, CATEGORIES, isLaunchPostcode, isLaunchOutward } from './launch-config.mjs';
+import { cleanQuoteFields } from './lead-fields.mjs';
 /* Tradesly Cloudflare Worker — production intake API
  *
  * Mirrors the validation + Telegram logic of intake-handlers.mjs but uses
@@ -25,11 +26,7 @@ import { LAUNCH, isLaunchPostcode, isLaunchOutward } from './launch-config.mjs';
 
 import { cascadeChat } from './llm-cascade.mjs';
 
-const VALID_NICHES = new Set([
-  'electrical',
-  'heat-pumps', 'loft-conversions', 'solar', 'driveways',
-  'garden-landscaping', 'scaffolding', 'cleaning', 'drains-plumbing',
-]);
+const VALID_NICHES = new Set(CATEGORIES);
 
 const VALID_TIERS = new Set(['T1', 'T2', 'T3', 'T4']);
 const UK_POSTCODE = /^[A-Z]{1,2}\d{1,2}[A-Z]?(\s?\d[A-Z]{2})?$/;
@@ -139,17 +136,15 @@ async function handleLead(request, env) {
   const { niche_slug, postcode, email, problem, gdpr_consent, gdpr_consent_at } = payload;
 
   if (!niche_slug || !VALID_NICHES.has(niche_slug)) return badRequest('niche_slug missing or invalid');
-  if (niche_slug !== LAUNCH.niche) return badRequest('This launch covers garden and landscaping enquiries only.');
-  if (!isLaunchPostcode(postcode)) return badRequest('This launch covers BS postcode areas only.');
-  if (!postcode || typeof postcode !== 'string' || !UK_POSTCODE.test(postcode.trim().toUpperCase())) {
-    return badRequest('postcode invalid');
-  }
+  if (typeof postcode !== 'string' || !isLaunchPostcode(postcode)) return badRequest('full UK postcode required');
   if (!email || !EMAIL_RE.test(email.trim())) return badRequest('email invalid');
-  if (!problem || typeof problem !== 'string' || problem.trim().length < 5) return badRequest('problem too short');
+  if (problem !== undefined && (typeof problem !== 'string' || problem.length > 2000)) return badRequest('problem invalid');
   if (gdpr_consent !== true) return badRequest('GDPR consent required');
   if (!gdpr_consent_at) return badRequest('gdpr_consent_at timestamp required');
+  const quote = cleanQuoteFields(payload);
+  if (quote.error) return badRequest(quote.error);
 
-  const phone = (payload.phone && typeof payload.phone === 'string') ? payload.phone.trim() : null;
+  const { phone, name, timeframe, homeowner } = quote.contact;
   const whatsapp = (payload.whatsapp && typeof payload.whatsapp === 'string') ? payload.whatsapp.trim() : null;
 
   const leadId = genId('ld');
@@ -158,14 +153,19 @@ async function handleLead(request, env) {
   const lead = {
     id: leadId,
     niche_slug,
+    job: quote.job,
     matching_policy: LAUNCH.matchingPolicy,
+    max_buyers: LAUNCH.maxBuyers,
     created: now,
     consumer: {
+      name,
       email: email.trim().toLowerCase(),
       postcode: postcode.trim().toUpperCase(),
       phone,
       whatsapp,
-      problem: problem.trim(),
+      timeframe,
+      homeowner,
+      problem: (problem || '').trim(),
       gdpr_consent: true,
       gdpr_consent_at,
       consent_version: payload.consent_version || 'legacy-unversioned',
@@ -188,19 +188,23 @@ async function handleLead(request, env) {
     ],
     status: 'captured',
     sale_price: null,
+    sales: [], // up to LAUNCH.maxBuyers entries
     invoice_id: null,
     dispute: null,
   };
 
   // Persist to Workers KV
   await env.TRADESLY_KV.put(`lead:${leadId}`, JSON.stringify(lead), {
-    metadata: { niche: niche_slug, postcode: lead.consumer.postcode, created: now },
+    metadata: { niche: niche_slug, job: quote.job.id, postcode: lead.consumer.postcode, created: now },
   });
 
+  const estimate = quote.job.estimate_low !== null && quote.job.estimate_high !== null
+    ? `£${quote.job.estimate_low.toLocaleString('en-GB')}–£${quote.job.estimate_high.toLocaleString('en-GB')}` : 'no estimate';
   // Telegram alert
   await tgAlert(env,
     `🎯 *New Tradesly lead*\n` +
-    `*${niche_slug}* · ${lead.consumer.postcode}\n` +
+    `*${quote.job.id}* (${niche_slug}) · ${lead.consumer.postcode}\n` +
+    `${estimate} · ${timeframe} · ${homeowner ? 'homeowner' : 'not homeowner'}\n` +
     `\`${leadId}\`\n` +
     `${lead.consumer.problem.slice(0, 200)}${lead.consumer.problem.length > 200 ? '…' : ''}`
   );
@@ -228,7 +232,6 @@ async function handleBuyerApply(request, env) {
   if (!phone || typeof phone !== 'string') return badRequest('phone required');
   if (!Array.isArray(niches) || niches.length === 0) return badRequest('niches required');
   if (niches.some(n => !VALID_NICHES.has(n))) return badRequest('one or more niches invalid');
-  if (niches.length !== 1 || niches[0] !== LAUNCH.niche) return badRequest('Garden partner applications only during this launch.');
   if (!Array.isArray(postcodes) || postcodes.length === 0) return badRequest('postcodes required');
   if (typeof daily_cap !== 'number' || daily_cap < 1 || daily_cap > 50) return badRequest('daily_cap must be 1-50');
   if (!Array.isArray(tiers) || tiers.length === 0) return badRequest('tiers required');
@@ -243,7 +246,7 @@ async function handleBuyerApply(request, env) {
     .filter(Boolean)
     .filter((p, i, arr) => arr.indexOf(p) === i);
 
-  if (cleanPostcodes.length === 0 || cleanPostcodes.some(p => !isLaunchOutward(p))) return badRequest('Partner coverage must use BS outward postcode areas.');
+  if (cleanPostcodes.length === 0 || cleanPostcodes.some(p => !isLaunchOutward(p))) return badRequest('Partner coverage must use UK outward postcode areas.');
 
   const application = {
     id: buyerId,
@@ -365,7 +368,6 @@ async function handleAriaChat(request, env) {
   const niche_slug = payload.niche_slug;
   const history = Array.isArray(payload.history) ? payload.history : [];
   const session_id = (payload.session_id || '').slice(0, 64);
-  if (niche_slug !== LAUNCH.niche) return badRequest('This launch covers Bristol garden enquiries only.');
 
   if (!niche_slug || !VALID_NICHES.has(niche_slug)) {
     return badRequest('niche_slug missing or invalid');

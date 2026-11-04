@@ -5,3 +5,7 @@ Garden hero and craft photographs: generated with the built-in image tool on 28 
 Font: DM Sans, Google Fonts distribution, self-hosted Latin variable WOFF2. License: DM-Sans-OFL.txt. Source stylesheet: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap
 
 Leaf brand mark and UI line icons: code-native SVG created for the Tradesly redesign.
+
+Share image og-quotes.png (4 November 2026): rendered from code (HTML card using the site tokens and self-hosted DM Sans, screenshotted at 1200x630). No generated imagery, no prices shown. Replaces og-image.png, which described the retired Bristol garden service; og-image.png is kept but no longer referenced.
+
+Trade icons: code-native line SVGs in build-pages.mjs (TRADE_ICONS), one per catalogue category. Garden photographs are used only on garden-landscaping.html, captioned as illustrative.

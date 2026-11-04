@@ -1,0 +1,2315 @@
+{
+  "pricing_version": "2026-11-04",
+  "currency": "GBP",
+  "disclaimer": "Typical UK price ranges from published cost guides. A guide only, not a quote.",
+  "regions": [
+    {
+      "id": "london",
+      "label": "London",
+      "postcode_areas": [
+        "E",
+        "EC",
+        "N",
+        "NW",
+        "SE",
+        "SW",
+        "W",
+        "WC"
+      ],
+      "factor": 1.25,
+      "source": {
+        "url": "https://www.bestbuilders.co.uk/guides/costs/how-much-does-a-roof-replacement-cost-in-2026-uk",
+        "publisher": "Best Builders",
+        "accessed": "2026-11-04"
+      }
+    },
+    {
+      "id": "south-east",
+      "label": "South East",
+      "postcode_areas": [
+        "BN",
+        "CT",
+        "GU",
+        "HP",
+        "KT",
+        "ME",
+        "MK",
+        "OX",
+        "PO",
+        "RG",
+        "RH",
+        "SL",
+        "SO",
+        "TN"
+      ],
+      "factor": 1.2,
+      "source": {
+        "url": "https://www.bestbuilders.co.uk/guides/costs/how-much-does-a-roof-replacement-cost-in-2026-uk",
+        "publisher": "Best Builders",
+        "accessed": "2026-11-04"
+      }
+    },
+    {
+      "id": "rest-of-uk",
+      "label": "Rest of UK",
+      "postcode_areas": [],
+      "factor": null,
+      "source": {
+        "url": "",
+        "publisher": "",
+        "accessed": "2026-11-04"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "roofing",
+      "label": "Roofing"
+    },
+    {
+      "id": "guttering",
+      "label": "Guttering"
+    },
+    {
+      "id": "windows-doors",
+      "label": "Windows & doors"
+    },
+    {
+      "id": "garden-landscaping",
+      "label": "Garden & landscaping"
+    },
+    {
+      "id": "fencing",
+      "label": "Fencing"
+    },
+    {
+      "id": "driveways",
+      "label": "Driveways"
+    },
+    {
+      "id": "painting",
+      "label": "Painting & decorating"
+    },
+    {
+      "id": "plastering",
+      "label": "Plastering"
+    },
+    {
+      "id": "flooring",
+      "label": "Flooring"
+    },
+    {
+      "id": "kitchens",
+      "label": "Kitchens"
+    },
+    {
+      "id": "bathrooms",
+      "label": "Bathrooms"
+    },
+    {
+      "id": "electrical",
+      "label": "Electrics"
+    },
+    {
+      "id": "drains-plumbing",
+      "label": "Plumbing & drains"
+    },
+    {
+      "id": "boilers",
+      "label": "Boilers"
+    },
+    {
+      "id": "solar",
+      "label": "Solar"
+    },
+    {
+      "id": "heat-pumps",
+      "label": "Heat pumps"
+    },
+    {
+      "id": "loft-conversions",
+      "label": "Lofts & extensions"
+    },
+    {
+      "id": "cleaning",
+      "label": "Cleaning"
+    },
+    {
+      "id": "scaffolding",
+      "label": "Scaffolding"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "roof-replacement",
+      "category": "roofing",
+      "label": "New roof / roof replacement",
+      "keywords": [
+        "new roof",
+        "reroof",
+        "re-roof",
+        "roof tiles",
+        "roof replacement"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the house?",
+          "role": "price",
+          "options": [
+            {
+              "id": "2bed-terrace",
+              "label": "2-bed mid-terrace",
+              "low": 4500,
+              "high": 7500
+            },
+            {
+              "id": "3bed-semi",
+              "label": "3-bed semi",
+              "low": 6500,
+              "high": 10500
+            },
+            {
+              "id": "3bed-detached",
+              "label": "3-bed detached",
+              "low": 8000,
+              "high": 13000
+            },
+            {
+              "id": "4bed-detached",
+              "label": "4-bed detached",
+              "low": 10000,
+              "high": 17000
+            }
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Roof covering",
+          "role": "factor",
+          "options": [
+            {
+              "id": "concrete",
+              "label": "Concrete tiles",
+              "factor": 1
+            },
+            {
+              "id": "slate",
+              "label": "Natural slate",
+              "factor": 1.85
+            }
+          ]
+        }
+      ],
+      "notes": "Includes scaffolding, strip-off, new tiles and skip. Structural repairs and chimney work are extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/costs/how-much-does-a-roof-replacement-cost-in-2026-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "roof-repair",
+      "category": "roofing",
+      "label": "Roof repair or leak",
+      "keywords": [
+        "roof leak",
+        "slipped tiles",
+        "roof repair",
+        "ridge tiles",
+        "flashing"
+      ],
+      "questions": [
+        {
+          "id": "issue",
+          "label": "What needs fixing?",
+          "role": "price",
+          "options": [
+            {
+              "id": "tiles",
+              "label": "A few slipped or cracked tiles",
+              "low": 100,
+              "high": 400
+            },
+            {
+              "id": "minor-leak",
+              "label": "Minor leak",
+              "low": 150,
+              "high": 400
+            },
+            {
+              "id": "ridge",
+              "label": "Ridge or hip tiles",
+              "low": 200,
+              "high": 600
+            },
+            {
+              "id": "flashing",
+              "label": "Lead flashing",
+              "low": 250,
+              "high": 700
+            },
+            {
+              "id": "major-leak",
+              "label": "Major leak",
+              "low": 400,
+              "high": 1200
+            }
+          ]
+        }
+      ],
+      "notes": "Scaffolding, if needed, is extra.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/roof-maintenance",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/roof-repair-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "flat-roof",
+      "category": "roofing",
+      "label": "Flat roof replacement",
+      "keywords": [
+        "flat roof",
+        "epdm",
+        "grp",
+        "fibreglass roof",
+        "felt roof",
+        "garage roof"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "How big is the flat roof?",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "Small (about 10 m2, e.g. porch)",
+              "low": 1100,
+              "high": 1600
+            },
+            {
+              "id": "medium",
+              "label": "Medium (about 20 m2, e.g. garage)",
+              "low": 2200,
+              "high": 3200
+            },
+            {
+              "id": "large",
+              "label": "Large (about 30 m2, e.g. extension)",
+              "low": 3300,
+              "high": 4800
+            }
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Roof covering",
+          "role": "factor",
+          "options": [
+            {
+              "id": "epdm",
+              "label": "Rubber (EPDM)",
+              "factor": 1
+            },
+            {
+              "id": "felt",
+              "label": "Felt",
+              "factor": 0.75
+            },
+            {
+              "id": "grp",
+              "label": "Fibreglass (GRP)",
+              "factor": 1.1
+            }
+          ]
+        }
+      ],
+      "notes": "Scaffolding, waste removal and VAT are extra. Allow 10-15% for hidden repairs.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/flat-roof-construction-cost",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "chimney-repair",
+      "category": "roofing",
+      "label": "Chimney repair",
+      "keywords": [
+        "chimney",
+        "repoint chimney",
+        "chimney flashing",
+        "chimney rebuild",
+        "chimney pot"
+      ],
+      "questions": [
+        {
+          "id": "work",
+          "label": "What does it need?",
+          "role": "price",
+          "options": [
+            {
+              "id": "flaunching",
+              "label": "Cap or re-flaunching",
+              "low": 150,
+              "high": 400
+            },
+            {
+              "id": "flashing",
+              "label": "Lead flashing",
+              "low": 300,
+              "high": 950
+            },
+            {
+              "id": "repointing",
+              "label": "Repointing",
+              "low": 400,
+              "high": 1200
+            },
+            {
+              "id": "partial",
+              "label": "Partial stack rebuild",
+              "low": 600,
+              "high": 1500
+            },
+            {
+              "id": "rebuild",
+              "label": "Full rebuild above the roof",
+              "low": 1000,
+              "high": 3500
+            }
+          ]
+        }
+      ],
+      "notes": "Scaffolding is often extra (about £400-£1,200).",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/chimney-repair-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/roof-maintenance",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "gutter-replacement",
+      "category": "guttering",
+      "label": "New guttering",
+      "keywords": [
+        "gutters",
+        "guttering",
+        "replace gutters",
+        "fascias",
+        "downpipe"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the house?",
+          "role": "price",
+          "options": [
+            {
+              "id": "2bed-terrace",
+              "label": "2-bed terrace",
+              "low": 1050,
+              "high": 1300
+            },
+            {
+              "id": "bungalow",
+              "label": "Bungalow",
+              "low": 1100,
+              "high": 1400
+            },
+            {
+              "id": "3bed-semi",
+              "label": "3-bed semi",
+              "low": 1300,
+              "high": 1600
+            },
+            {
+              "id": "4bed-detached",
+              "label": "4-bed detached",
+              "low": 1850,
+              "high": 2300
+            }
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Gutter material",
+          "role": "factor",
+          "options": [
+            {
+              "id": "upvc",
+              "label": "Plastic (uPVC)",
+              "factor": 1
+            },
+            {
+              "id": "cast-iron",
+              "label": "Cast iron",
+              "factor": 1.4
+            },
+            {
+              "id": "aluminium",
+              "label": "Aluminium",
+              "factor": 1.5
+            }
+          ]
+        }
+      ],
+      "notes": "Supplied and fitted. Fascias and soffits are extra.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/replace-guttering",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "gutter-cleaning",
+      "category": "guttering",
+      "label": "Gutter cleaning",
+      "keywords": [
+        "clean gutters",
+        "gutter clearance",
+        "blocked gutter"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What type of house?",
+          "role": "price",
+          "options": [
+            {
+              "id": "terraced",
+              "label": "Terraced",
+              "low": 75,
+              "high": 125
+            },
+            {
+              "id": "semi",
+              "label": "Semi-detached",
+              "low": 100,
+              "high": 150
+            },
+            {
+              "id": "detached",
+              "label": "Detached",
+              "low": 150,
+              "high": 200
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/cleaning-your-guttering",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "upvc-windows",
+      "category": "windows-doors",
+      "label": "New uPVC windows",
+      "keywords": [
+        "double glazing",
+        "windows",
+        "upvc windows",
+        "replacement windows"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What type of home?",
+          "role": "price",
+          "options": [
+            {
+              "id": "1bed-flat",
+              "label": "1-bed flat (2-3 windows)",
+              "low": 1200,
+              "high": 2000
+            },
+            {
+              "id": "2bed-terrace",
+              "label": "2-bed terrace (4-5 windows)",
+              "low": 2500,
+              "high": 3800
+            },
+            {
+              "id": "3bed-semi",
+              "label": "3-bed semi (6-10 windows)",
+              "low": 4000,
+              "high": 6000
+            },
+            {
+              "id": "4bed-detached",
+              "label": "4-bed detached (9-12 windows)",
+              "low": 6000,
+              "high": 9000
+            }
+          ]
+        }
+      ],
+      "notes": "Fitted prices for standard casement windows.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/upvc-windows-cost",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "front-door",
+      "category": "windows-doors",
+      "label": "New front door",
+      "keywords": [
+        "front door",
+        "composite door",
+        "upvc door",
+        "new door"
+      ],
+      "questions": [
+        {
+          "id": "material",
+          "label": "Door material",
+          "role": "price",
+          "options": [
+            {
+              "id": "upvc",
+              "label": "uPVC",
+              "low": 400,
+              "high": 850
+            },
+            {
+              "id": "pine",
+              "label": "Pine",
+              "low": 300,
+              "high": 1150
+            },
+            {
+              "id": "composite",
+              "label": "Composite",
+              "low": 550,
+              "high": 2350
+            },
+            {
+              "id": "oak",
+              "label": "Oak",
+              "low": 650,
+              "high": 1650
+            }
+          ]
+        }
+      ],
+      "notes": "Supplied and fitted.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/new-front-door",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "garden-makeover",
+      "category": "garden-landscaping",
+      "label": "Garden makeover / landscaping",
+      "keywords": [
+        "landscaping",
+        "garden design",
+        "patio",
+        "garden makeover",
+        "landscape gardener"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "How big is the garden?",
+          "role": "price",
+          "options": [
+            {
+              "id": "courtyard",
+              "label": "Small courtyard (15-30 m2)",
+              "low": 3500,
+              "high": 7000
+            },
+            {
+              "id": "terrace",
+              "label": "Terrace-sized (30-60 m2)",
+              "low": 5500,
+              "high": 12000
+            },
+            {
+              "id": "semi",
+              "label": "Typical semi rear (60-100 m2)",
+              "low": 8000,
+              "high": 18000
+            },
+            {
+              "id": "large",
+              "label": "Large (100-200 m2)",
+              "low": 12000,
+              "high": 28000
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "label": "How much work?",
+          "role": "factor",
+          "options": [
+            {
+              "id": "basic",
+              "label": "Basic refresh",
+              "factor": 0.33
+            },
+            {
+              "id": "mid",
+              "label": "Mid-range renovation",
+              "factor": 1
+            },
+            {
+              "id": "premium",
+              "label": "Full redesign",
+              "factor": 2.1
+            }
+          ]
+        }
+      ],
+      "notes": "Mid-range includes a new patio or decking, lawn, fencing and planting.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/garden-landscaping-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "garden-maintenance",
+      "category": "garden-landscaping",
+      "label": "Regular garden maintenance",
+      "keywords": [
+        "gardener",
+        "lawn mowing",
+        "hedge trimming",
+        "garden maintenance",
+        "weeding"
+      ],
+      "questions": [
+        {
+          "id": "visit",
+          "label": "What do you need?",
+          "role": "price",
+          "options": [
+            {
+              "id": "mow",
+              "label": "Lawn mow",
+              "low": 25,
+              "high": 45
+            },
+            {
+              "id": "tidy",
+              "label": "Quick tidy (about 2 hours)",
+              "low": 30,
+              "high": 50
+            },
+            {
+              "id": "half-day",
+              "label": "Half day (about 4 hours)",
+              "low": 60,
+              "high": 100
+            },
+            {
+              "id": "day",
+              "label": "Full day",
+              "low": 150,
+              "high": 200
+            }
+          ]
+        }
+      ],
+      "notes": "Labour only, per visit. Regular visits are often discounted.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/hiring-a-gardener",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "tree-surgery",
+      "category": "garden-landscaping",
+      "label": "Tree removal / tree surgery",
+      "keywords": [
+        "tree surgeon",
+        "tree felling",
+        "tree removal",
+        "cut down tree"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "How tall is the tree?",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "Small (under 25 ft)",
+              "low": 150,
+              "high": 350
+            },
+            {
+              "id": "medium",
+              "label": "Medium (25-50 ft)",
+              "low": 400,
+              "high": 700
+            },
+            {
+              "id": "large",
+              "label": "Large (50-75 ft)",
+              "low": 650,
+              "high": 1200
+            },
+            {
+              "id": "xl",
+              "label": "Very large (over 75 ft)",
+              "low": 1200,
+              "high": 4800
+            }
+          ]
+        }
+      ],
+      "notes": "Stump grinding is extra (about £60-£400).",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/tree-felling",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "fencing",
+      "category": "fencing",
+      "label": "New garden fencing",
+      "keywords": [
+        "fence",
+        "fence panels",
+        "closeboard",
+        "garden fence",
+        "fencing"
+      ],
+      "questions": [
+        {
+          "id": "length",
+          "label": "How long is the fence?",
+          "role": "price",
+          "options": [
+            {
+              "id": "5m",
+              "label": "About 5 m",
+              "low": 350,
+              "high": 550
+            },
+            {
+              "id": "10m",
+              "label": "About 10 m",
+              "low": 650,
+              "high": 1200
+            },
+            {
+              "id": "15m",
+              "label": "About 15 m",
+              "low": 950,
+              "high": 1800
+            },
+            {
+              "id": "25m",
+              "label": "About 25 m",
+              "low": 1550,
+              "high": 2400
+            }
+          ]
+        },
+        {
+          "id": "type",
+          "label": "Fence type",
+          "role": "factor",
+          "options": [
+            {
+              "id": "lap",
+              "label": "Overlap (lap) panels",
+              "factor": 1
+            },
+            {
+              "id": "closeboard",
+              "label": "Closeboard",
+              "factor": 1.5
+            },
+            {
+              "id": "composite",
+              "label": "Composite",
+              "factor": 2.3
+            }
+          ]
+        }
+      ],
+      "notes": "Fitted, 6 ft high. Removing the old fence is extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/fencing-cost-uk-fence-installation-cost",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/replacing-garden-fences",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "block-paving",
+      "category": "driveways",
+      "label": "Block paving driveway",
+      "keywords": [
+        "driveway",
+        "block paving",
+        "paving",
+        "new drive"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "How big is the drive?",
+          "role": "price",
+          "options": [
+            {
+              "id": "20m2",
+              "label": "Small (about 20 m2)",
+              "low": 1600,
+              "high": 3500
+            },
+            {
+              "id": "30m2",
+              "label": "One car (about 30 m2)",
+              "low": 2400,
+              "high": 5250
+            },
+            {
+              "id": "45m2",
+              "label": "Between (about 45 m2)",
+              "low": 3600,
+              "high": 7850
+            },
+            {
+              "id": "60m2",
+              "label": "Two cars (about 60 m2)",
+              "low": 4800,
+              "high": 10500
+            }
+          ]
+        },
+        {
+          "id": "block",
+          "label": "Block type",
+          "role": "factor",
+          "options": [
+            {
+              "id": "concrete",
+              "label": "Concrete blocks",
+              "factor": 1
+            },
+            {
+              "id": "clay",
+              "label": "Clay pavers",
+              "factor": 1.4
+            }
+          ]
+        }
+      ],
+      "notes": "Totals calculated from published per-m2 rates (about £80-£175/m2).",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/costs/block-paving-driveway-cost-uk-2026",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/new-driveway",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "resin-driveway",
+      "category": "driveways",
+      "label": "Resin driveway",
+      "keywords": [
+        "resin drive",
+        "resin bound",
+        "driveway",
+        "resin driveway"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "How big is the drive?",
+          "role": "price",
+          "options": [
+            {
+              "id": "30m2",
+              "label": "One car (about 30 m2)",
+              "low": 1200,
+              "high": 3000
+            },
+            {
+              "id": "60m2",
+              "label": "Two cars (about 60 m2)",
+              "low": 2500,
+              "high": 5500
+            },
+            {
+              "id": "90m2",
+              "label": "Large (about 90 m2)",
+              "low": 4500,
+              "high": 8000
+            }
+          ]
+        }
+      ],
+      "notes": "Assumes a sound existing base. A new base adds to the cost.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/installing-a-resin-driveway-cost",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/new-driveway",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "painting-whole-house",
+      "category": "painting",
+      "label": "Painting the whole house (inside)",
+      "keywords": [
+        "painter",
+        "decorator",
+        "repaint house",
+        "paint walls",
+        "painting"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the home?",
+          "role": "price",
+          "options": [
+            {
+              "id": "1bed",
+              "label": "1-bed flat",
+              "low": 800,
+              "high": 1700
+            },
+            {
+              "id": "2bed",
+              "label": "2-bed",
+              "low": 1200,
+              "high": 2400
+            },
+            {
+              "id": "3bed",
+              "label": "3-bed",
+              "low": 1600,
+              "high": 4200
+            },
+            {
+              "id": "4bed",
+              "label": "4-bed",
+              "low": 2000,
+              "high": 5800
+            }
+          ]
+        }
+      ],
+      "notes": "Walls in reasonable condition. Wallpaper removal and repairs are extra.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/painting-a-bedroom",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/house-painting-cost-by-room",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "paint-a-room",
+      "category": "painting",
+      "label": "Painting a room",
+      "keywords": [
+        "paint room",
+        "decorator",
+        "bedroom painting",
+        "living room painting"
+      ],
+      "questions": [
+        {
+          "id": "room",
+          "label": "Which room?",
+          "role": "price",
+          "options": [
+            {
+              "id": "small-bedroom",
+              "label": "Small bedroom",
+              "low": 180,
+              "high": 400
+            },
+            {
+              "id": "large-bedroom",
+              "label": "Large bedroom",
+              "low": 280,
+              "high": 660
+            },
+            {
+              "id": "small-living",
+              "label": "Small living room",
+              "low": 300,
+              "high": 530
+            },
+            {
+              "id": "large-living",
+              "label": "Large living room",
+              "low": 500,
+              "high": 990
+            }
+          ]
+        }
+      ],
+      "notes": "Walls only. Ceilings and woodwork are extra.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/painting-a-bedroom",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/house-painting-cost-by-room",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "exterior-painting",
+      "category": "painting",
+      "label": "Painting the outside of the house",
+      "keywords": [
+        "exterior painting",
+        "paint outside",
+        "masonry paint",
+        "house exterior"
+      ],
+      "questions": [
+        {
+          "id": "scope",
+          "label": "What needs painting?",
+          "role": "price",
+          "options": [
+            {
+              "id": "front",
+              "label": "Front only (small house)",
+              "low": 800,
+              "high": 1800
+            },
+            {
+              "id": "3bed",
+              "label": "Whole 3-bed semi",
+              "low": 1800,
+              "high": 4500
+            },
+            {
+              "id": "4bed",
+              "label": "Whole 4-bed detached",
+              "low": 2500,
+              "high": 5000
+            }
+          ]
+        }
+      ],
+      "notes": "Scaffolding, if needed, is extra (about £400-£900).",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/house-painting-cost-by-room",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/painting-a-bedroom",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "plastering",
+      "category": "plastering",
+      "label": "Plastering a room",
+      "keywords": [
+        "plasterer",
+        "skim",
+        "replaster",
+        "plaster walls",
+        "ceiling plaster"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "Room size",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "Small (about 8 m2)",
+              "low": 450,
+              "high": 650
+            },
+            {
+              "id": "medium",
+              "label": "Medium bedroom (about 12 m2)",
+              "low": 600,
+              "high": 850
+            },
+            {
+              "id": "large",
+              "label": "Large living room (about 20 m2)",
+              "low": 850,
+              "high": 1150
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "label": "Type of plastering",
+          "role": "factor",
+          "options": [
+            {
+              "id": "skim",
+              "label": "Skim over sound walls",
+              "factor": 1
+            },
+            {
+              "id": "replaster",
+              "label": "Full re-plaster",
+              "factor": 1.5
+            }
+          ]
+        },
+        {
+          "id": "ceiling",
+          "label": "Ceiling too?",
+          "role": "factor",
+          "options": [
+            {
+              "id": "walls",
+              "label": "Walls only",
+              "factor": 1
+            },
+            {
+              "id": "ceiling",
+              "label": "Walls and ceiling",
+              "factor": 1.35
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/plastering-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/plastering-an-indoor-wall-cost",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "flooring",
+      "category": "flooring",
+      "label": "New flooring",
+      "keywords": [
+        "flooring",
+        "laminate",
+        "carpet",
+        "vinyl",
+        "lvt",
+        "wood floor"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "Room size",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "Small (about 10 m2)",
+              "low": 180,
+              "high": 350
+            },
+            {
+              "id": "medium",
+              "label": "Medium (about 20 m2)",
+              "low": 360,
+              "high": 700
+            },
+            {
+              "id": "large",
+              "label": "Large (about 40 m2)",
+              "low": 720,
+              "high": 1400
+            },
+            {
+              "id": "floor",
+              "label": "Whole floor (about 60 m2)",
+              "low": 1080,
+              "high": 2100
+            }
+          ]
+        },
+        {
+          "id": "type",
+          "label": "Flooring type",
+          "role": "factor",
+          "options": [
+            {
+              "id": "laminate",
+              "label": "Laminate",
+              "factor": 1
+            },
+            {
+              "id": "carpet",
+              "label": "Carpet",
+              "factor": 1.05
+            },
+            {
+              "id": "vinyl",
+              "label": "Vinyl sheet",
+              "factor": 0.95
+            },
+            {
+              "id": "lvt",
+              "label": "Luxury vinyl tile",
+              "factor": 2
+            },
+            {
+              "id": "engineered",
+              "label": "Engineered wood",
+              "factor": 2.6
+            }
+          ]
+        }
+      ],
+      "notes": "Supplied and fitted. Subfloor preparation is extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/flooring-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-refit",
+      "category": "kitchens",
+      "label": "New kitchen (supply and fit)",
+      "keywords": [
+        "kitchen",
+        "new kitchen",
+        "kitchen refit",
+        "kitchen fitter",
+        "kitchen installation"
+      ],
+      "questions": [
+        {
+          "id": "tier",
+          "label": "What level of kitchen?",
+          "role": "price",
+          "options": [
+            {
+              "id": "budget",
+              "label": "Budget (flatpack units)",
+              "low": 8000,
+              "high": 14000
+            },
+            {
+              "id": "mid",
+              "label": "Mid-range",
+              "low": 14000,
+              "high": 22000
+            },
+            {
+              "id": "premium",
+              "label": "Premium",
+              "low": 22000,
+              "high": 35000
+            }
+          ]
+        }
+      ],
+      "notes": "Typical 8-14 m2 kitchen, fitted, including VAT. Structural work is extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/costs/how-much-does-a-kitchen-refit-cost-in-2026-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-fit-only",
+      "category": "kitchens",
+      "label": "Kitchen fitting only (you supply units)",
+      "keywords": [
+        "kitchen fitter",
+        "fit kitchen",
+        "fitting labour"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "Kitchen size",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "Small",
+              "low": 1500,
+              "high": 2500
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "low": 2500,
+              "high": 3500
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "low": 3500,
+              "high": 4500
+            }
+          ]
+        }
+      ],
+      "notes": "Labour only. Worktops, electrics, plumbing and tiling are extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/costs/kitchen-fitting-cost",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "bathroom-refit",
+      "category": "bathrooms",
+      "label": "Bathroom refit",
+      "keywords": [
+        "bathroom",
+        "new bathroom",
+        "bathroom fitter",
+        "wet room",
+        "en-suite",
+        "shower room"
+      ],
+      "questions": [
+        {
+          "id": "type",
+          "label": "What kind of bathroom?",
+          "role": "price",
+          "options": [
+            {
+              "id": "cloakroom",
+              "label": "Cloakroom / WC",
+              "low": 1500,
+              "high": 3500
+            },
+            {
+              "id": "small",
+              "label": "Small bathroom, same layout",
+              "low": 3000,
+              "high": 6000
+            },
+            {
+              "id": "family",
+              "label": "Family bathroom",
+              "low": 5000,
+              "high": 9000
+            },
+            {
+              "id": "wet-room",
+              "label": "Wet room",
+              "low": 6000,
+              "high": 12000
+            },
+            {
+              "id": "large",
+              "label": "Large or premium",
+              "low": 8000,
+              "high": 15000
+            }
+          ]
+        }
+      ],
+      "notes": "Supplied and fitted. Moving the toilet, bath or basin adds about £500-£2,000.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/costs/bathroom-fitting-cost",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/insights/average-cost-of-a-new-bathroom-2026-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "house-rewire",
+      "category": "electrical",
+      "label": "Full house rewire",
+      "keywords": [
+        "rewire",
+        "electrician",
+        "new wiring",
+        "rewiring"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the home?",
+          "role": "price",
+          "options": [
+            {
+              "id": "1bed-flat",
+              "label": "1-bed flat",
+              "low": 2200,
+              "high": 3500
+            },
+            {
+              "id": "2bed",
+              "label": "2-bed flat or terrace",
+              "low": 2800,
+              "high": 4800
+            },
+            {
+              "id": "3bed-semi",
+              "label": "3-bed semi",
+              "low": 3800,
+              "high": 7500
+            },
+            {
+              "id": "4bed-detached",
+              "label": "4-bed detached",
+              "low": 5500,
+              "high": 9500
+            },
+            {
+              "id": "5bed",
+              "label": "5-bed or older property",
+              "low": 7500,
+              "high": 12500
+            }
+          ]
+        }
+      ],
+      "notes": "Plastering and decorating afterwards are usually extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/rewiring-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/rewiring-a-house",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "ev-charger",
+      "category": "electrical",
+      "label": "EV charger installation",
+      "keywords": [
+        "ev charger",
+        "electric car charger",
+        "home charger",
+        "car charging point"
+      ],
+      "questions": [
+        {
+          "id": "type",
+          "label": "Charger type",
+          "role": "price",
+          "options": [
+            {
+              "id": "untethered",
+              "label": "7kW untethered (standard)",
+              "low": 700,
+              "high": 1100
+            },
+            {
+              "id": "tethered",
+              "label": "7kW tethered (cable attached)",
+              "low": 850,
+              "high": 1300
+            },
+            {
+              "id": "22kw",
+              "label": "22kW three-phase",
+              "low": 1200,
+              "high": 2200
+            },
+            {
+              "id": "solar",
+              "label": "Solar-linked smart charger",
+              "low": 1400,
+              "high": 2800
+            }
+          ]
+        }
+      ],
+      "notes": "Consumer unit upgrades, long cable runs and trenching are extra. Check current grant rules.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/install-ev-charging-station",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/ev-charger-installation-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "consumer-unit",
+      "category": "electrical",
+      "label": "New fuse box / consumer unit",
+      "keywords": [
+        "fuse box",
+        "consumer unit",
+        "electrician",
+        "rcd"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "Size of home",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "Small home (6 circuits)",
+              "low": 350,
+              "high": 500
+            },
+            {
+              "id": "medium",
+              "label": "Medium home (10 circuits)",
+              "low": 480,
+              "high": 640
+            },
+            {
+              "id": "large",
+              "label": "Larger home (12 circuits)",
+              "low": 610,
+              "high": 850
+            }
+          ]
+        }
+      ],
+      "notes": "Includes testing and certification. Extra if existing wiring needs repair.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/replace-a-fuse-box",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/electrician-cost-uk-electrician-hourly-rate",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "blocked-drain",
+      "category": "drains-plumbing",
+      "label": "Blocked drain",
+      "keywords": [
+        "blocked drain",
+        "unblock drain",
+        "blocked sink",
+        "blocked toilet",
+        "drain jetting"
+      ],
+      "questions": [
+        {
+          "id": "type",
+          "label": "What is blocked?",
+          "role": "price",
+          "options": [
+            {
+              "id": "sink-toilet",
+              "label": "Sink, bath or toilet",
+              "low": 50,
+              "high": 70
+            },
+            {
+              "id": "outside",
+              "label": "Outside drain or gully",
+              "low": 80,
+              "high": 180
+            },
+            {
+              "id": "sewer",
+              "label": "Main drain line",
+              "low": 100,
+              "high": 200
+            },
+            {
+              "id": "jetting",
+              "label": "High-pressure jetting",
+              "low": 70,
+              "high": 400
+            }
+          ]
+        }
+      ],
+      "notes": "Out-of-hours call-outs cost more. Check whether the water company is responsible for shared sewers.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/clean-and-unclog-drains",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/drain-unblocking-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "plumber",
+      "category": "drains-plumbing",
+      "label": "Plumber call-out",
+      "keywords": [
+        "plumber",
+        "leak",
+        "burst pipe",
+        "radiator",
+        "tap repair"
+      ],
+      "questions": [
+        {
+          "id": "job",
+          "label": "What do you need?",
+          "role": "price",
+          "options": [
+            {
+              "id": "quick",
+              "label": "Quick fix (up to an hour)",
+              "low": 60,
+              "high": 140
+            },
+            {
+              "id": "radiator",
+              "label": "Radiator or valve problem",
+              "low": 140,
+              "high": 310
+            },
+            {
+              "id": "burst",
+              "label": "Burst pipe",
+              "low": 150,
+              "high": 270
+            },
+            {
+              "id": "day",
+              "label": "Full day of plumbing work",
+              "low": 350,
+              "high": 550
+            }
+          ]
+        }
+      ],
+      "notes": "Prices include the call-out fee. Parts may be extra.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/emergency-plumbing",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/plumbing-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "boiler-replacement",
+      "category": "boilers",
+      "label": "New boiler",
+      "keywords": [
+        "boiler",
+        "combi boiler",
+        "new boiler",
+        "boiler installation",
+        "central heating"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the home?",
+          "role": "price",
+          "options": [
+            {
+              "id": "flat",
+              "label": "Flat or 1-bed",
+              "low": 1800,
+              "high": 2800
+            },
+            {
+              "id": "2bed",
+              "label": "2-bed",
+              "low": 1800,
+              "high": 3000
+            },
+            {
+              "id": "3bed-semi",
+              "label": "3-bed semi",
+              "low": 1800,
+              "high": 3500
+            },
+            {
+              "id": "4bed",
+              "label": "4-bed detached",
+              "low": 2500,
+              "high": 4200
+            },
+            {
+              "id": "5bed",
+              "label": "5-bed",
+              "low": 3200,
+              "high": 4800
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "label": "Boiler brand",
+          "role": "factor",
+          "options": [
+            {
+              "id": "mid",
+              "label": "Mid-range (Baxi, Ideal)",
+              "factor": 1
+            },
+            {
+              "id": "premium",
+              "label": "Premium (Worcester Bosch, Vaillant)",
+              "factor": 1.15
+            },
+            {
+              "id": "top",
+              "label": "Top-tier (Viessmann)",
+              "factor": 1.35
+            }
+          ]
+        }
+      ],
+      "notes": "Supplied and fitted by a Gas Safe engineer. Moving the boiler adds about £400-£1,200.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/boiler-replacement-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/installing-a-new-boiler",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "solar-panels",
+      "category": "solar",
+      "label": "Solar panels",
+      "keywords": [
+        "solar",
+        "solar panels",
+        "pv",
+        "solar installation"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the home?",
+          "role": "price",
+          "options": [
+            {
+              "id": "small",
+              "label": "1-2 bed (about 2.2kW)",
+              "low": 4000,
+              "high": 5000
+            },
+            {
+              "id": "semi",
+              "label": "2-3 bed semi (about 3.6kW)",
+              "low": 5500,
+              "high": 7500
+            },
+            {
+              "id": "detached",
+              "label": "3-4 bed detached (about 5.4kW)",
+              "low": 6800,
+              "high": 9500
+            },
+            {
+              "id": "large",
+              "label": "5+ bed (about 7.2kW)",
+              "low": 10000,
+              "high": 12500
+            }
+          ]
+        }
+      ],
+      "notes": "Includes installation, 0% VAT until 31 March 2027. A battery adds about £2,500-£7,000.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/solar-panel-installation-costs",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/solar-panels-cost-by-system-size",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "heat-pump",
+      "category": "heat-pumps",
+      "label": "Air source heat pump",
+      "keywords": [
+        "heat pump",
+        "air source heat pump",
+        "boiler upgrade scheme",
+        "low carbon heating"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "What size is the home?",
+          "role": "price",
+          "options": [
+            {
+              "id": "flat",
+              "label": "Flat or small terrace",
+              "low": 7000,
+              "high": 10500
+            },
+            {
+              "id": "2bed",
+              "label": "2-bed",
+              "low": 8000,
+              "high": 12000
+            },
+            {
+              "id": "3bed-semi",
+              "label": "3-bed semi",
+              "low": 8000,
+              "high": 14000
+            },
+            {
+              "id": "4bed-detached",
+              "label": "4-bed detached",
+              "low": 12000,
+              "high": 18000
+            }
+          ]
+        }
+      ],
+      "notes": "Before grant. In England and Wales the Boiler Upgrade Scheme gives £7,500 off an air source heat pump, paid through your installer, plus £1,500 extra for homes heated by oil or LPG with no mains gas until March 2027.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/air-source-heat-pump-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/air-source-heating-pump",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get",
+          "publisher": "GOV.UK",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "loft-conversion",
+      "category": "loft-conversions",
+      "label": "Loft conversion",
+      "keywords": [
+        "loft",
+        "loft conversion",
+        "dormer",
+        "velux loft",
+        "hip to gable",
+        "mansard"
+      ],
+      "questions": [
+        {
+          "id": "type",
+          "label": "What type of loft conversion?",
+          "role": "price",
+          "options": [
+            {
+              "id": "velux",
+              "label": "Rooflight (Velux)",
+              "low": 14000,
+              "high": 38000
+            },
+            {
+              "id": "dormer",
+              "label": "Dormer",
+              "low": 30000,
+              "high": 65000
+            },
+            {
+              "id": "hip-gable",
+              "label": "Hip-to-gable",
+              "low": 33000,
+              "high": 70000
+            },
+            {
+              "id": "mansard",
+              "label": "Mansard",
+              "low": 45000,
+              "high": 95000
+            }
+          ]
+        }
+      ],
+      "notes": "Usually needs building regulations approval. Planning permission may apply.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/loft-conversion",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/loft-conversion-cost-by-type",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "single-storey-extension",
+      "category": "loft-conversions",
+      "label": "Single-storey extension",
+      "keywords": [
+        "extension",
+        "house extension",
+        "kitchen extension",
+        "rear extension",
+        "single storey"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "How big is the extension?",
+          "role": "price",
+          "options": [
+            {
+              "id": "15m2",
+              "label": "About 15 m2",
+              "low": 25500,
+              "high": 40000
+            },
+            {
+              "id": "20m2",
+              "label": "About 20 m2",
+              "low": 34000,
+              "high": 52000
+            },
+            {
+              "id": "25m2",
+              "label": "About 25 m2",
+              "low": 42500,
+              "high": 65000
+            },
+            {
+              "id": "30m2",
+              "label": "About 30 m2",
+              "low": 51000,
+              "high": 78000
+            }
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finish level",
+          "role": "factor",
+          "options": [
+            {
+              "id": "basic",
+              "label": "Basic",
+              "factor": 0.85
+            },
+            {
+              "id": "standard",
+              "label": "Standard",
+              "factor": 1
+            },
+            {
+              "id": "premium",
+              "label": "Premium",
+              "factor": 1.4
+            }
+          ]
+        }
+      ],
+      "notes": "Build cost only. Kitchen, bathroom, fees and planning are extra.",
+      "sources": [
+        {
+          "url": "https://www.bestbuilders.co.uk/guides/costs/single-storey-extension-cost",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.myjobquote.co.uk/costs/house-extension",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "end-of-tenancy-clean",
+      "category": "cleaning",
+      "label": "End of tenancy / deep clean",
+      "keywords": [
+        "end of tenancy",
+        "deep clean",
+        "move out clean",
+        "house cleaning"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "label": "Property size",
+          "role": "price",
+          "options": [
+            {
+              "id": "studio",
+              "label": "Studio",
+              "low": 90,
+              "high": 150
+            },
+            {
+              "id": "1bed",
+              "label": "1-bed",
+              "low": 110,
+              "high": 180
+            },
+            {
+              "id": "2bed",
+              "label": "2-bed",
+              "low": 150,
+              "high": 240
+            },
+            {
+              "id": "3bed",
+              "label": "3-bed",
+              "low": 180,
+              "high": 320
+            },
+            {
+              "id": "4bed",
+              "label": "4-bed or larger",
+              "low": 250,
+              "high": 450
+            }
+          ]
+        }
+      ],
+      "notes": "Carpet cleaning and oven deep cleans may cost extra.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/end-of-tenancy-cleaning-costs",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/end-of-tenancy-cleaning-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "window-cleaning",
+      "category": "cleaning",
+      "label": "Window cleaning",
+      "keywords": [
+        "window cleaner",
+        "window cleaning",
+        "clean windows"
+      ],
+      "questions": [
+        {
+          "id": "type",
+          "label": "What type of house?",
+          "role": "price",
+          "options": [
+            {
+              "id": "terraced",
+              "label": "Terraced",
+              "low": 20,
+              "high": 35
+            },
+            {
+              "id": "semi",
+              "label": "Semi-detached",
+              "low": 20,
+              "high": 40
+            },
+            {
+              "id": "detached",
+              "label": "Detached",
+              "low": 35,
+              "high": 60
+            }
+          ]
+        }
+      ],
+      "notes": "Per regular clean, outside windows.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/windows-clean-com-res",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "scaffolding",
+      "category": "scaffolding",
+      "label": "Scaffolding",
+      "keywords": [
+        "scaffold",
+        "scaffolding hire",
+        "scaffold tower"
+      ],
+      "questions": [
+        {
+          "id": "job",
+          "label": "What do you need?",
+          "role": "price",
+          "options": [
+            {
+              "id": "chimney",
+              "label": "Chimney or small tower",
+              "low": 350,
+              "high": 900
+            },
+            {
+              "id": "one-side",
+              "label": "One side of the house",
+              "low": 450,
+              "high": 1100
+            },
+            {
+              "id": "semi-fr",
+              "label": "Semi: front and back",
+              "low": 750,
+              "high": 1900
+            },
+            {
+              "id": "semi-full",
+              "label": "Semi: all round",
+              "low": 850,
+              "high": 2400
+            },
+            {
+              "id": "detached",
+              "label": "Detached: all round",
+              "low": 1400,
+              "high": 2800
+            }
+          ]
+        }
+      ],
+      "notes": "Typically includes erection, dismantling and 6-8 weeks hire.",
+      "sources": [
+        {
+          "url": "https://www.myjobquote.co.uk/costs/cost-of-hiring-scaffolding",
+          "publisher": "MyJobQuote",
+          "accessed": "2026-11-04"
+        },
+        {
+          "url": "https://www.bestbuilders.co.uk/costs/scaffolding-hire-cost-uk",
+          "publisher": "Best Builders",
+          "accessed": "2026-11-04"
+        }
+      ]
+    }
+  ]
+}

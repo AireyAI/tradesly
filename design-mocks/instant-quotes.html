@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fafbf6">
+<title>Instant quotes concept | Tradesly</title>
+<!-- Concept mock for Checkpoint B. Builds on the live tokens and stylesheet; everything below
+     the links is the proposed funnel layer. Sample prices only. Nothing is sent anywhere. -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../app.css">
+<style>
+/* Relative font path so the mock renders from file:// or any local server (app.css uses /assets). */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 750;font-display:swap;src:url('../assets/dm-sans-latin.woff2') format('woff2')}
+
+/* ============ Proposed additions (would become funnel.css) ============ */
+:root{
+  /* 3:1 against white, for control edges. Live --color-line is 1.3:1 and too faint for inputs. */
+  --fx-edge:color-mix(in srgb,var(--color-muted) 70%,var(--color-paper));
+  --fx-tick:color-mix(in srgb,var(--color-muted) 42%,var(--color-paper));
+  --fx-control-radius:12px;
+}
+html{scroll-padding-top:16px}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Hero: the tool takes the photo's place */
+.fx-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start;padding-top:56px;padding-bottom:96px}
+.fx-hero-copy{position:sticky;top:40px;padding-top:30px}
+.fx-crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 22px;padding:0;font-size:14px;color:var(--color-muted)}
+.fx-crumbs li+li::before{content:'/';margin-right:6px;color:var(--fx-edge)}
+.fx-crumbs a{text-decoration:underline;text-underline-offset:3px}
+.fx-title{font-size:clamp(40px,calc(4.4vw + 6px),66px);line-height:1.02;letter-spacing:-.055em;margin:0 0 22px;max-width:11ch}
+.fx-lede{font-size:18px;line-height:1.6;max-width:28em;margin:0 0 28px}
+.fx-promises{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px;color:var(--color-text)}
+.fx-promises li{display:flex;align-items:center;gap:10px}
+.fx-promises svg{width:18px;height:18px;color:var(--color-primary)}
+
+/* Example result: the photo's replacement on desktop, so the outcome is visible before the first tap */
+.fx-example{max-width:360px;margin:44px 0 0 6px;padding:20px 24px 24px;border:1px solid var(--color-line);border-radius:var(--radius-md);background:var(--color-paper);box-shadow:var(--shadow);transform:rotate(-2deg)}
+.fx-example-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--color-line);font-size:14px;color:var(--color-muted)}
+.fx-example-job{margin:0 0 4px;font-size:15px;color:var(--color-text)}
+.fx-example-fig{margin:0;font-size:36px;font-weight:600;letter-spacing:-.045em;line-height:1.1;color:var(--color-text);font-variant-numeric:tabular-nums}
+.fx-example .est-track{height:34px;margin-top:14px}
+.fx-example .est-band{height:22px;animation:none}
+.fx-hero.is-started .fx-example{display:none}
+
+/* Funnel panel */
+.fn{--fn-pad:36px;container-type:inline-size;position:relative;background:var(--color-paper);border:1px solid var(--color-line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:30px var(--fn-pad) 36px;min-height:420px;scroll-margin-top:16px}
+.fn-head{display:flex;align-items:center;gap:12px;min-height:44px;margin:-6px 0 10px}
+.fn-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-10px;padding:0 12px 0 6px;border:0;border-radius:8px;background:none;color:var(--color-text);font-size:15px;font-weight:600;transition:background-color .15s}
+.fn-back:hover{background:var(--color-surface)}
+.fn-back svg{width:20px;height:20px}
+.fn-context{flex:1;min-width:0;margin:0;font-size:15px;color:var(--color-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn-count{margin:0;font-size:14px;color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fn-progress{height:4px;border-radius:4px;background:var(--color-surface);overflow:hidden;margin:0 0 28px}
+.fn-progress span{display:block;height:100%;background:var(--color-primary);transform-origin:left center;transition:transform .32s var(--ease)}
+.fn-h{font-size:clamp(24px,calc(1.6vw + 12px),32px);font-weight:550;line-height:1.12;letter-spacing:-.04em;margin:0 0 20px}
+.fn-h:focus{outline:none}
+.fn-h label{cursor:text}
+.fn-sub{font-size:15px;margin:0 0 12px;color:var(--color-muted)}
+
+.fn-search{position:relative;margin-bottom:26px}
+.fn-search>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--color-muted);pointer-events:none}
+.fn-search input{width:100%;min-height:58px;padding:0 16px 0 46px;border:1.5px solid var(--fx-edge);border-radius:var(--fx-control-radius);background:var(--color-paper);color:var(--color-text);font-size:17px;transition:border-color .15s}
+.fn-search input:hover{border-color:var(--color-muted)}
+.fn-search input:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-color:var(--color-primary)}
+.fn-search input::placeholder{color:var(--color-muted);opacity:1}
+
+.fn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fn-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border:1px solid color-mix(in srgb,var(--color-primary) 16%,var(--color-line));border-radius:var(--radius-full);background:var(--color-surface);color:var(--color-text);font-size:15px;font-weight:550;line-height:1.2;transition:background-color .15s,border-color .15s,color .15s}
+.fn-chip:hover{background:var(--color-paper);border-color:var(--color-primary)}
+.fn-chip--more{background:var(--color-paper);border-color:var(--fx-edge)}
+.fn-chip--more svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.fn-chip--more[aria-expanded=true] svg{transform:rotate(180deg)}
+.fn-chip.is-extra{display:none}
+.fn-chips.is-open .fn-chip.is-extra{display:inline-flex}
+
+.fn-results{list-style:none;margin:-6px 0 22px;padding:0;border-top:1px solid var(--color-line)}
+.fn-result{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 8px;border:0;border-bottom:1px solid var(--color-line);background:none;color:var(--color-text);text-align:left;transition:background-color .15s}
+.fn-result:hover,.fn-result:focus-visible{background:var(--color-bg)}
+.fn-result strong{display:block;font-size:17px;font-weight:550;line-height:1.3}
+.fn-result small{display:block;font-size:14px;color:var(--color-muted)}
+.fn-result svg{width:20px;height:20px}
+.fn-empty{margin:-6px 0 24px;padding:16px 18px;border-radius:var(--fx-control-radius);background:var(--color-bg);border:1px dashed var(--fx-edge)}
+.fn-empty p{margin:0 0 4px;font-size:15px;color:var(--color-text)}
+
+.fn-options{display:grid;gap:10px}
+.fn-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:14px 18px;border:1.5px solid var(--fx-edge);border-radius:var(--fx-control-radius);background:var(--color-paper);color:var(--color-text);font-size:17px;font-weight:550;line-height:1.3;text-align:left;transition:border-color .15s,background-color .15s}
+.fn-opt:hover{border-color:var(--color-primary);background:var(--color-bg)}
+.fn-opt svg{width:20px;height:20px;transition:transform .18s var(--ease)}
+.fn-opt:hover svg{transform:translateX(3px)}
+.fn-opt[aria-pressed=true]{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-accent) 38%,var(--color-paper));box-shadow:inset 0 0 0 1px var(--color-primary)}
+.fn-alt{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}
+.fn-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--color-text);font-size:15px;font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.fn-link:hover{text-decoration-thickness:2px}
+
+.fn-field{display:grid;gap:8px;max-width:440px}
+.fn-field--wide{max-width:none}
+.fn-field label{font-size:16px;font-weight:600}
+.fn-hint{font-size:15px;line-height:1.5;margin:0;color:var(--color-muted)}
+.fn-input{width:100%;max-width:260px;min-height:58px;padding:0 16px;border:1.5px solid var(--fx-edge);border-radius:var(--fx-control-radius);background:var(--color-paper);color:var(--color-text);font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.fn-textarea{width:100%;min-height:120px;padding:14px 16px;border:1.5px solid var(--fx-edge);border-radius:var(--fx-control-radius);background:var(--color-paper);color:var(--color-text);font-size:17px;line-height:1.5;resize:vertical}
+.fn-input:focus-visible,.fn-textarea:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-color:var(--color-primary)}
+.fn-input[aria-invalid=true],.fn-textarea[aria-invalid=true]{border-color:var(--color-error);box-shadow:inset 0 0 0 1px var(--color-error)}
+.fn-error{margin:0;color:var(--color-error);font-size:15px;font-weight:550;line-height:1.45}
+.fn-error:not(:empty)::before{content:'';display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:1px}
+.fn-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
+.fn-actions .button{min-height:56px;padding-inline:24px;font-size:16px}
+
+/* Estimate: the one signature moment */
+.est-top{position:relative}
+.est-h{margin:0}
+.est-h:focus{outline:none}
+.est-label{display:block;margin:0 0 12px;padding-right:140px;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--color-text)}
+.est-figure{display:flex;flex-wrap:wrap;column-gap:.22em;font-size:clamp(34px,12.5cqi,76px);font-weight:600;line-height:1.02;letter-spacing:-.05em;font-variant-numeric:tabular-nums lining-nums;animation:fx-rise .38s var(--ease) both}
+.est-figure>span{white-space:nowrap}
+.est-figure--none{font-size:clamp(34px,10cqi,60px)}
+.fx-sample{display:inline-flex;align-items:center;flex-shrink:0;padding:4px 11px;border:1.5px dashed var(--color-primary);border-radius:var(--radius-full);background:var(--color-paper);color:var(--color-primary);font-size:13px;font-weight:650;line-height:1.3;white-space:nowrap;letter-spacing:0}
+.est-top .fx-sample{position:absolute;top:0;right:0}
+.est-tape{margin:30px 0 0}
+.est-track{position:relative;height:46px}
+.est-ruler{position:absolute;left:0;right:0;bottom:0;height:16px;border-bottom:2px solid var(--color-primary);background:repeating-linear-gradient(90deg,var(--color-muted) 0 1.5px,transparent 1.5px 50%) left bottom/100% 15px no-repeat,repeating-linear-gradient(90deg,var(--fx-tick) 0 1px,transparent 1px 10%) left bottom/100% 8px no-repeat}
+.est-ruler::after{content:'';position:absolute;right:0;bottom:0;width:1.5px;height:15px;background:var(--color-muted)}
+.est-band{position:absolute;bottom:2px;height:32px;border:2px solid var(--color-primary);border-bottom:0;border-radius:6px 6px 0 0;background:var(--color-accent);transform-origin:left center;animation:fx-measure .72s var(--ease) .14s both}
+.est-scale{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font-size:13px;color:var(--color-muted);font-variant-numeric:tabular-nums}
+.est-caption{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--color-muted)}
+.est-answers{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px}
+.est-answers ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.est-answers li{padding:6px 12px;border-radius:8px;background:var(--color-surface);font-size:14px;line-height:1.4;color:var(--color-text)}
+.est-none{margin:18px 0 0;font-size:16px;line-height:1.6;max-width:36em}
+.est-sources{margin-top:16px;padding:0;border:0}
+.est-sources summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.est-sources summary::after,.est-sources[open] summary::after{content:none}
+.est-sources summary svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.est-sources[open] summary svg{transform:rotate(180deg)}
+.est-sources p{margin:6px 0 0;max-width:36em;font-size:14px;line-height:1.6}
+.est-sources ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--color-muted)}
+
+/* Tear line: the price is kept, the request below it is optional */
+.fx-tear{position:relative;height:26px;margin:34px calc(-1 * var(--fn-pad) - 1px) 30px;overflow:hidden}
+.fx-tear::before,.fx-tear::after{content:'';position:absolute;top:0;width:26px;height:26px;border-radius:50%;background:var(--color-bg);border:1px solid var(--color-line)}
+.fx-tear::before{left:-13px}
+.fx-tear::after{right:-13px}
+.fx-tear span{position:absolute;left:24px;right:24px;top:12px;border-top:2px dashed color-mix(in srgb,var(--color-primary) 28%,var(--color-line))}
+
+/* Quote form */
+.qf{animation:fx-rise .4s var(--ease) .3s both}
+.qf-h{font-size:clamp(24px,calc(1.4vw + 13px),32px);font-weight:550;line-height:1.12;letter-spacing:-.04em;margin:0 0 10px}
+.qf-h:focus{outline:none}
+.qf-intro{font-size:16px;line-height:1.55;margin:0 0 24px;max-width:34em}
+.qf-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.qf-grid .full{grid-column:1/-1}
+.qf .form-field label,.qf legend{font-size:15px;font-weight:600;color:var(--color-text)}
+.qf .form-field input{min-height:54px;padding:12px 14px;border:1.5px solid var(--fx-edge);border-radius:10px;font-size:17px}
+.qf .form-field input:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-color:var(--color-primary)}
+.qf [aria-invalid=true]{border-color:var(--color-error)!important;box-shadow:inset 0 0 0 1px var(--color-error)}
+.qf fieldset{min-width:0;margin:0;padding:0;border:0}
+.qf legend{padding:0;margin-bottom:8px}
+.qf-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qf-seg--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px}
+.qf-seg label{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;padding:8px 10px;border:1.5px solid var(--fx-edge);border-radius:10px;background:var(--color-paper);color:var(--color-text);font-size:15px;font-weight:550;line-height:1.25;text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
+.qf-seg label:hover{border-color:var(--color-primary)}
+.qf-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.qf-seg label:has(input:focus-visible){outline:3px solid var(--color-primary);outline-offset:2px}
+.qf-seg label:has(input:checked){border-color:var(--color-primary);background:color-mix(in srgb,var(--color-accent) 40%,var(--color-paper));box-shadow:inset 0 0 0 1px var(--color-primary)}
+.qf-seg label:has(input[aria-invalid=true]){border-color:var(--color-error)}
+.qf-consent:has(input[aria-invalid=true]){box-shadow:inset 0 0 0 2px var(--color-error)}
+.qf-seg .qf-tick{display:none;width:16px;height:16px}
+.qf-seg label:has(input:checked) .qf-tick{display:inline}
+.qf-consent{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:var(--fx-control-radius);background:var(--color-surface);font-size:16px;line-height:1.5;color:var(--color-text);cursor:pointer}
+.qf-consent input{width:22px;height:22px;margin:1px 0 0;flex-shrink:0;accent-color:var(--color-primary)}
+.qf-err{margin:2px 0 0;color:var(--color-error);font-size:14px;font-weight:550;line-height:1.45}
+.qf-err:empty{display:none}
+.qf-submit{width:100%;min-height:58px;font-size:16px}
+.qf-submit[aria-busy=true]{cursor:progress;background:var(--color-primary-dark)}
+.qf-small{margin:14px 0 0;font-size:14px;line-height:1.6}
+.qf-small a{text-decoration:underline;text-underline-offset:3px}
+.qf-summary{margin:0 0 24px;padding:16px 18px;border:2px solid var(--color-error);border-radius:var(--fx-control-radius);background:color-mix(in srgb,var(--color-error) 5%,var(--color-paper))}
+.qf-summary:focus{outline:3px solid var(--color-primary);outline-offset:3px}
+.qf-summary h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em;line-height:1.35;color:var(--color-error)}
+.qf-summary ul{margin:0;padding-left:20px}
+.qf-summary li{padding-block:2px}
+.qf-summary a{color:var(--color-error);font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:3px}
+.qf-fail{display:flex;gap:12px;margin:0 0 22px;padding:16px 18px;border:2px solid var(--color-error);border-radius:var(--fx-control-radius);background:color-mix(in srgb,var(--color-error) 5%,var(--color-paper));font-size:15px;line-height:1.5;color:var(--color-text)}
+.qf-fail:focus{outline:3px solid var(--color-primary);outline-offset:3px}
+.qf-fail svg{width:22px;height:22px;color:var(--color-error)}
+.fx-spin{width:18px;height:18px;border-radius:50%;border:2px solid color-mix(in srgb,var(--color-paper) 35%,transparent);border-top-color:var(--color-paper);animation:fx-spin .8s linear infinite}
+
+.qf-done{animation:fx-rise .36s var(--ease) both}
+.qf-check{display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:50%;background:var(--color-accent)}
+.qf-check svg{width:28px;height:28px}
+.qf-check path{stroke-dasharray:24;animation:fx-draw .5s var(--ease) .12s both}
+.qf-refline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 26px;font-size:16px;color:var(--color-text)}
+.qf-ref{padding:8px 12px;border-radius:8px;background:var(--color-surface);font-weight:650;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.qf-done h3{margin:0 0 12px;font-size:18px;letter-spacing:-.015em}
+.qf-next{display:grid;gap:14px;list-style:none;counter-reset:n;margin:0 0 22px;padding:0}
+.qf-next li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.5;color:var(--color-text)}
+.qf-next li::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--color-text);border-radius:50%;font-size:13px}
+.qf-done-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+
+/* No-JS baseline form */
+.nj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.nj-grid .full{grid-column:1/-1}
+.nj-grid .form-field label,.nj-grid legend{font-size:15px;font-weight:600;color:var(--color-text)}
+.nj-grid fieldset{margin:0;padding:0;border:0}
+.nj-grid legend{margin-bottom:6px;padding:0}
+.nj-radios{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--color-text)}
+.nj-radios label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:450}
+.nj-radios input{width:20px;height:20px;accent-color:var(--color-primary)}
+.u{text-decoration:underline;text-underline-offset:3px}
+
+/* Motion: resting styles are the final state; keyframes only supply "from". */
+@keyframes fx-in{from{opacity:0;transform:translateX(14px)}}
+@keyframes fx-in-back{from{opacity:0;transform:translateX(-14px)}}
+@keyframes fx-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fx-measure{from{transform:scaleX(0)}}
+@keyframes fx-draw{from{stroke-dashoffset:24}}
+@keyframes fx-spin{to{transform:rotate(360deg)}}
+.fn-pane.is-fwd{animation:fx-in .22s var(--ease) both}
+.fn-pane.is-back{animation:fx-in-back .22s var(--ease) both}
+@media (prefers-reduced-motion:reduce){
+  .fn-pane.is-fwd,.fn-pane.is-back,.est-figure,.est-band,.qf,.qf-done,.qf-check path,.fx-spin{animation:none}
+  .fn-progress span{transition:none}
+}
+
+/* Sections below the hero */
+.fx-sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.fx-sec-head h2{max-width:15ch;margin:0}
+.fx-sec-head p{max-width:34ch;margin:0;font-size:16px}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px}
+.idx-cat h3{margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--color-line);font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.idx-cat h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.idx-cat ul{list-style:none;margin:0;padding:0}
+.idx-cat li a{display:flex;align-items:center;min-height:40px;font-size:15px;color:var(--color-muted);transition:color .15s}
+.idx-cat li a:hover{color:var(--color-text);text-decoration:underline;text-underline-offset:4px}
+
+.fx-steps{list-style:none;margin:0;padding:0}
+.fx-source{margin-top:34px;padding:24px 26px;border-radius:var(--radius-md);background:var(--color-paper);border:1px solid var(--color-line)}
+.fx-source h3{margin:0 0 10px;font-size:19px;letter-spacing:-.02em}
+.fx-source p{margin:0;font-size:15px;line-height:1.65}
+
+.fx-privacy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start;padding:64px;border-radius:var(--radius-lg);background:var(--color-primary);color:var(--color-paper)}
+.fx-privacy h2{margin:0 0 18px;max-width:13ch}
+.fx-privacy>div>p{max-width:30em;margin:0 0 24px;font-size:16px;color:color-mix(in srgb,var(--color-paper) 78%,transparent)}
+.fx-privacy .text-link{border-color:var(--color-accent);color:var(--color-paper)}
+.fx-rights{display:grid;grid-template-columns:1fr 1fr;gap:30px 36px;list-style:none;margin:0;padding:0}
+.fx-rights li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--color-paper) 22%,transparent)}
+.fx-rights svg{width:20px;height:20px;margin-top:2px;color:var(--color-accent)}
+.fx-rights strong{display:block;margin-bottom:6px;font-size:17px;font-weight:600;line-height:1.35}
+.fx-rights p{margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb,var(--color-paper) 78%,transparent)}
+
+/* Category cost-page template */
+.ct{width:100%;border-collapse:collapse;text-align:left}
+.ct th,.ct td{padding:18px 16px 18px 0;border-bottom:1px solid var(--color-line);vertical-align:middle}
+.ct thead th{font-size:14px;font-weight:600;color:var(--color-muted)}
+.ct thead .fx-sample{margin-left:8px;vertical-align:1px}
+.ct tbody th{font-size:18px;font-weight:550;letter-spacing:-.02em}
+.ct td.ct-range{font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct td:last-child{padding-right:0;text-align:right}
+.ct .button{min-height:46px;padding:10px 18px;white-space:nowrap}
+.ct-note{margin-top:18px;font-size:14px}
+.fx-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.fx-guide-grid h2{font-size:clamp(30px,3vw,42px)}
+.fx-draft{display:inline-flex;margin:-8px 0 22px;padding:4px 11px;border:1.5px dashed var(--fx-edge);border-radius:var(--radius-full);font-size:13px;font-weight:600;color:var(--color-muted)}
+.fx-factors{margin:0}
+.fx-factors div{padding:16px 0;border-top:1px solid var(--color-line)}
+.fx-factors dt{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.fx-factors dd{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--color-muted)}
+.fx-check{list-style:none;margin:0;padding:24px 26px;border-radius:var(--radius-md);background:var(--color-surface)}
+.fx-check li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:12px 0;font-size:16px;line-height:1.55}
+.fx-check li+li{border-top:1px solid var(--color-line)}
+.fx-check svg{width:18px;height:18px;margin-top:3px}
+.fx-related{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.fx-related a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--fx-edge);border-radius:var(--radius-full);font-size:16px;font-weight:550;transition:background-color .15s,border-color .15s}
+.fx-related a:hover{background:var(--color-surface);border-color:var(--color-primary)}
+
+/* Mock-only controls: not part of the design */
+.mock{position:fixed;right:12px;bottom:12px;z-index:40;max-width:calc(100vw - 24px);font-size:13px}
+.mock details{border:1.5px dashed var(--color-primary);border-radius:12px;background:var(--color-paper);box-shadow:var(--shadow)}
+.mock summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;font-size:13px;font-weight:650;line-height:1.3}
+.mock summary::after{content:'+';font-size:18px}
+.mock details[open] summary::after{content:'−'}
+.mock-body{width:min(340px,calc(100vw - 52px));max-height:min(70vh,520px);overflow:auto;padding:0 14px 14px}
+.mock-body p{margin:0 0 10px;font-size:12px;line-height:1.5;max-width:none}
+.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mock-grid button{min-height:38px;padding:6px 8px;border:1px solid var(--color-line);border-radius:8px;background:var(--color-bg);color:var(--color-text);font-size:12px;font-weight:550;text-align:left;line-height:1.25}
+.mock-grid button:hover{border-color:var(--color-primary)}
+.mock label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.mock-note{margin:0 0 18px;padding:10px 12px;border:1.5px dashed var(--color-primary);border-radius:10px;font-size:13px;color:var(--color-primary)}
+
+/* ------------ Responsive ------------ */
+@media (min-width:641px){
+  .fn-chip.is-extra{display:inline-flex}
+  .fn-chip--more{display:none}
+}
+@media (min-width:961px){
+  .fn-options{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1100px){
+  .fx-hero{gap:40px 44px}
+  .idx{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fx-privacy{padding:48px;gap:40px}
+  .fx-guide-grid{gap:48px}
+}
+@media (max-width:960px){
+  .fx-hero{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px;padding-bottom:72px}
+  .fx-hero-copy{display:contents}
+  .fx-example{display:none}
+  .fx-crumbs{order:0}
+  .fx-title{order:1;max-width:14ch;font-size:clamp(40px,6.6vw,58px)}
+  .fx-lede{order:2;max-width:32em}
+  .fn{order:3;max-width:680px;min-height:0}
+  .fx-promises{order:4;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+  .fx-privacy{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .container{padding-inline:18px}
+  .nav{height:64px}
+  .nav-links{top:63px;padding-inline:18px}
+  .brand{font-size:27px}
+  .fx-hero{padding-top:20px;padding-bottom:56px}
+  .fx-title{font-size:clamp(36px,10.6vw,44px);margin-bottom:12px}
+  .fx-lede{font-size:16px;line-height:1.55;margin-bottom:18px}
+  .fx-crumbs ol{margin-bottom:14px}
+  .fn{--fn-pad:16px;padding:18px var(--fn-pad) 22px;border-radius:22px}
+  .fn-h{font-size:24px;margin-bottom:14px}
+  .fn-search{margin-bottom:18px}
+  .fn-sub{margin-bottom:10px}
+  .fn-opt{min-height:58px;padding:12px 14px;font-size:16px}
+  .fn-progress{margin-bottom:22px}
+  .est-label{font-size:16px;padding-right:120px}
+  .fx-tear{margin-block:28px 24px}
+  .qf-grid{grid-template-columns:1fr}
+  .qf-seg label{font-size:14px;padding-inline:6px}
+  .nj-grid{grid-template-columns:1fr}
+  .fx-promises{font-size:14px}
+  .fx-sec-head{display:block;margin-bottom:30px}
+  .fx-sec-head h2{margin-bottom:14px}
+  .fx-sec-head p{font-size:15px}
+  .idx{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .idx-cat h3{font-size:16px}
+  .fx-privacy{padding:34px 24px;border-radius:22px}
+  .fx-rights{grid-template-columns:1fr;gap:20px}
+  .ct thead th:nth-child(2){font-size:13px}
+  .ct th,.ct td{padding-right:10px}
+  .ct tbody th{font-size:16px}
+  .ct td.ct-range{font-size:17px;white-space:normal}
+  .ct .button{min-height:44px;padding:8px 14px}
+  .fx-guide-grid{grid-template-columns:1fr}
+  .mock summary{min-height:36px;padding:4px 12px}
+}
+@media (max-width:370px){
+  .container{padding-inline:16px}
+  .idx{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" data-go-home aria-label="Tradesly home"><svg class="brand-mark" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M17 13v19c0 6 4 8 11 7M7 20h24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M31 2c-9 0-14 5-14 13 9 0 14-5 14-13Z" fill="currentColor"/></svg><span>tradesly</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="navigation" class="nav-links" aria-label="Main navigation">
+      <a href="#guides" data-home-anchor>Cost guides</a>
+      <a href="#how" data-home-anchor>How it works</a>
+      <a href="#trades">For tradespeople</a>
+      <a class="button small" href="#funnel" data-price-a-job>Price a job</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+  <section class="container fx-hero" aria-labelledby="hero-title">
+    <div class="fx-hero-copy">
+      <nav class="fx-crumbs" aria-label="Breadcrumb" data-view="roofing" hidden><ol><li><a href="#top" data-go-home>Home</a></li><li><a href="#guides" data-home-anchor>Cost guides</a></li><li aria-current="page">Roofing</li></ol></nav>
+      <h1 class="fx-title" id="hero-title">What should your job cost?</h1>
+      <p class="fx-lede" id="hero-lede">See what home jobs typically cost in a few taps. Then get up to 3 local quotes if you want them.</p>
+      <ul class="fx-promises">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Free for homeowners</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No contact details needed to see a price</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Anywhere in the UK</li>
+      </ul>
+      <figure class="fx-example" aria-label="Example of a price result">
+        <div class="fx-example-top"><span>Example result</span><span class="fx-sample">Sample figures</span></div>
+        <p class="fx-example-job">New boiler, swap like for like</p>
+        <p class="fx-example-fig">£2,000 <span aria-hidden="true">–</span><span class="vh">to</span> £3,000</p>
+        <div class="est-track" aria-hidden="true"><div class="est-ruler"></div><div class="est-band" style="left:0%;width:29%"></div></div>
+      </figure>
+    </div>
+
+    <div class="fn" id="funnel">
+      <div class="fn-head" id="fn-head" hidden>
+        <button class="fn-back" type="button" id="fn-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button>
+        <p class="fn-context" id="fn-context"></p>
+        <p class="fn-count" id="fn-count"></p>
+      </div>
+      <div class="fn-progress" id="fn-progress" aria-hidden="true" hidden><span></span></div>
+
+      <!-- Step 1 is plain HTML in production so the first tap needs no script or data fetch. -->
+      <div class="fn-pane" data-pane="job">
+        <h2 class="fn-h" tabindex="-1" data-focus><label for="fn-search">What needs doing?</label></h2>
+        <div class="fn-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="fn-search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Try boiler, fence or loft" aria-describedby="fn-search-hint">
+          <span class="vh" id="fn-search-hint">Results appear below as you type.</span>
+        </div>
+        <p class="vh" id="fn-status" role="status"></p>
+        <div id="fn-results" hidden></div>
+        <div id="fn-browse">
+          <p class="fn-sub" id="fn-trades-label">Or choose a trade</p>
+          <div class="fn-chips" id="fn-chips" role="group" aria-labelledby="fn-trades-label"></div>
+        </div>
+        <noscript><p class="mock-note">This mock needs JavaScript to click through. The production page falls back to a plain quote form.</p></noscript>
+      </div>
+
+      <div class="fn-pane" data-pane="cat" hidden></div>
+      <div class="fn-pane" data-pane="q" hidden></div>
+
+      <div class="fn-pane" data-pane="other" hidden>
+        <form id="other-form" novalidate onsubmit="return false">
+          <h2 class="fn-h">Describe the job</h2>
+          <div class="fn-field fn-field--wide">
+            <label for="other-text">What needs doing?</label>
+            <p class="fn-hint" id="other-hint">A sentence is enough, for example “replace a cracked bathroom tile”.</p>
+            <textarea class="fn-textarea" id="other-text" data-focus maxlength="600" aria-describedby="other-hint other-err"></textarea>
+            <p class="fn-error" id="other-err" role="alert"></p>
+          </div>
+          <div class="fn-actions"><button class="button" type="submit">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+        </form>
+      </div>
+
+      <div class="fn-pane" data-pane="postcode" hidden>
+        <form id="pc-form" novalidate onsubmit="return false">
+          <h2 class="fn-h">Where’s the job?</h2>
+          <div class="fn-field">
+            <label for="pc">Full postcode</label>
+            <p class="fn-hint" id="pc-hint">We use it to find trades who cover your area, and to adjust prices in London.</p>
+            <input class="fn-input" id="pc" data-focus name="postcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" aria-describedby="pc-hint pc-err">
+            <p class="fn-error" id="pc-err" role="alert"></p>
+          </div>
+          <div class="fn-actions"><button class="button" type="submit">Show the price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+        </form>
+      </div>
+
+      <div class="fn-pane" data-pane="estimate" hidden>
+        <section id="est-slot" aria-labelledby="est-h"></section>
+        <div class="fx-tear" aria-hidden="true"><span></span></div>
+
+        <section class="qf" id="qf" aria-labelledby="qf-h">
+          <h2 class="qf-h" id="qf-h">Get up to 3 quotes from local trades</h2>
+          <p class="qf-intro">Free, with no obligation. Trades who cover <span data-outward>your area</span> can call or email you to arrange a quote.</p>
+          <div class="qf-summary" id="qf-summary" tabindex="-1" aria-labelledby="qf-sum-h" hidden><h3 id="qf-sum-h">Check these before sending</h3><ul id="qf-sum-list"></ul></div>
+          <div class="qf-fail" id="qf-fail" tabindex="-1" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5m0 3.2v.3"/></svg><div><strong>Your request didn’t send.</strong> Check your connection and try again. Your details are still filled in.</div></div>
+          <form id="qf-form" novalidate onsubmit="return false">
+            <div class="qf-grid">
+              <div class="form-field full"><label for="qf-name">Your name</label><input id="qf-name" autocomplete="name" maxlength="80" aria-describedby="qf-name-err"><p class="qf-err" id="qf-name-err"></p></div>
+              <div class="form-field"><label for="qf-phone">Phone</label><input id="qf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="qf-phone-err"><p class="qf-err" id="qf-phone-err"></p></div>
+              <div class="form-field"><label for="qf-email">Email</label><input id="qf-email" type="email" autocomplete="email" maxlength="254" spellcheck="false" aria-describedby="qf-email-err"><p class="qf-err" id="qf-email-err"></p></div>
+              <fieldset class="full" aria-describedby="qf-time-err"><legend>When would you like it done?</legend>
+                <div class="qf-seg">
+                  <label><input type="radio" name="timeframe" id="qf-time-asap" value="asap"><svg class="qf-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>As soon as possible</label>
+                  <label><input type="radio" name="timeframe" value="within-3-months"><svg class="qf-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Within 3 months</label>
+                  <label><input type="radio" name="timeframe" value="researching"><svg class="qf-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Just researching</label>
+                </div><p class="qf-err" id="qf-time-err"></p>
+              </fieldset>
+              <fieldset class="full" aria-describedby="qf-own-err"><legend>Do you own the property?</legend>
+                <div class="qf-seg qf-seg--2">
+                  <label><input type="radio" name="homeowner" id="qf-own-yes" value="yes"><svg class="qf-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Yes</label>
+                  <label><input type="radio" name="homeowner" value="no"><svg class="qf-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No</label>
+                </div><p class="qf-err" id="qf-own-err"></p>
+              </fieldset>
+              <div class="full"><label class="qf-consent"><input type="checkbox" id="qf-consent" aria-describedby="qf-consent-err"><span>Share my details with up to 3 local trades so they can quote.</span></label><p class="qf-err" id="qf-consent-err"></p></div>
+              <div class="full">
+                <button class="button qf-submit" type="submit" id="qf-submit">Request my quotes</button>
+                <p class="vh" role="status" id="qf-status"></p>
+                <p class="qf-small">Tradesly is free for homeowners. Trades pay us for each request we pass to them. <a href="#privacy">How we use your details</a>.</p>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="qf-done" id="qf-done" aria-labelledby="done-h" hidden>
+          <div class="qf-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
+          <h2 class="qf-h" id="done-h" tabindex="-1">Quote request sent</h2>
+          <p class="qf-refline">Your reference <span class="qf-ref" id="qf-ref">TQ-00000</span><span class="fx-sample">Sample reference</span></p>
+          <h3>What happens next</h3>
+          <ol class="qf-next">
+            <li><span>We pass your request to up to 3 trades who cover <span data-outward>your area</span>.</span></li>
+            <li><span>Trades usually call within 1–2 working days.</span></li>
+            <li><span>Compare what they offer. You don’t have to hire anyone.</span></li>
+          </ol>
+          <p class="qf-small">This doesn’t book any work, and we can’t promise a trade will be free for every job. Keep your reference in case you need to contact us.</p>
+          <div class="qf-done-actions"><button class="button outline" type="button" id="qf-again">Price another job</button><a class="text-link" href="mailto:hello@tradesly.co.uk">Questions? Email us</a></div>
+        </section>
+      </div>
+
+      <div class="fn-pane" data-pane="nojs" hidden>
+        <p class="mock-note">Mock: the HTML the page starts with. Without JavaScript it works as a plain quote form that posts to /api/lead. This copy never submits.</p>
+        <h2 class="fn-h" tabindex="-1" data-focus>Ask for quotes</h2>
+        <p class="fn-hint" style="margin:-6px 0 22px">Without JavaScript we can’t show a price here. Typical prices are in our <a class="u" href="#guides">cost guides</a>.</p>
+        <div class="nj-grid">
+          <div class="form-field full"><label for="nj-job">What needs doing?</label><select id="nj-job"></select></div>
+          <div class="form-field full"><label for="nj-desc">Anything trades should know? (optional)</label><textarea id="nj-desc" rows="3"></textarea></div>
+          <div class="form-field"><label for="nj-pc">Full postcode</label><input id="nj-pc" autocomplete="postal-code"></div>
+          <div class="form-field"><label for="nj-name">Your name</label><input id="nj-name" autocomplete="name"></div>
+          <div class="form-field"><label for="nj-phone">Phone</label><input id="nj-phone" type="tel" autocomplete="tel"></div>
+          <div class="form-field"><label for="nj-email">Email</label><input id="nj-email" type="email" autocomplete="email"></div>
+          <fieldset class="full"><legend>When would you like it done?</legend><div class="nj-radios"><label><input type="radio" name="nj-time">As soon as possible</label><label><input type="radio" name="nj-time">Within 3 months</label><label><input type="radio" name="nj-time">Just researching</label></div></fieldset>
+          <fieldset class="full"><legend>Do you own the property?</legend><div class="nj-radios"><label><input type="radio" name="nj-own">Yes</label><label><input type="radio" name="nj-own">No</label></div></fieldset>
+          <div class="full"><label class="qf-consent"><input type="checkbox"><span>Share my details with up to 3 local trades so they can quote.</span></label></div>
+          <div class="full"><button class="button qf-submit" type="button">Request my quotes</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Home sections ================= -->
+  <div data-view="home">
+    <section class="section container" id="guides" aria-labelledby="guides-h" style="padding-top:24px">
+      <div class="fx-sec-head"><h2 id="guides-h">Cost guides for common home jobs</h2><p>Each guide shows typical UK prices, what changes them and what to ask a trade before you hire.</p></div>
+      <div class="idx" id="idx"></div>
+    </section>
+
+    <section class="section process" id="how" aria-labelledby="how-h">
+      <div class="container process-grid">
+        <div class="process-intro">
+          <h2 id="how-h">Price first. Quotes only if you want them.</h2>
+          <p>You see what jobs like yours usually cost before you share anything. Then decide whether you want trades to quote.</p>
+          <div class="fx-source">
+            <h3>Where the prices come from</h3>
+            <p>Every range comes from published UK cost guides. We record each source and the date we checked it, and adjust prices for London. A range is a guide, not a quote.</p>
+          </div>
+        </div>
+        <ol class="steps fx-steps">
+          <li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3>Pick the job.</h3><p>Search or choose a trade, then answer two or three quick taps about size and type.</p></div></li>
+          <li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3>See the typical price.</h3><p>Enter your postcode and the range appears straight away. No account and no contact details.</p></div></li>
+          <li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3>Ask for quotes, if you want them.</h3><p>Tick the box and we pass your request to up to 3 local trades. They contact you to price the job properly.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section container" id="privacy" aria-labelledby="priv-h">
+      <div class="fx-privacy">
+        <div>
+          <h2 id="priv-h">You decide who gets your details.</h2>
+          <p>Seeing a price doesn’t need your name, phone number or email.</p>
+          <a class="text-link" href="#privacy">Read the privacy policy</a>
+        </div>
+        <ul class="fx-rights">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>Price first, details later.</strong><p>You only share contact details if you ask for quotes.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>Shared only when you say so.</strong><p>We pass your request on only when you tick the box, and only for that job.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>No more than 3 trades.</strong><p>Each request goes to up to 3 trades who cover your postcode.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>Trades pay, not you.</strong><p>Tradesly is free for homeowners. Trades pay us for each request they receive.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container faq-grid" id="questions" aria-labelledby="faq-h" style="padding-top:0">
+      <div class="faq-intro"><h2 id="faq-h">Questions about prices and quotes.</h2><p>Something else? <a class="text-link" href="mailto:hello@tradesly.co.uk">Get in touch</a></p></div>
+      <div class="faq-list">
+        <details><summary>How accurate is the price?</summary><p>It’s a typical range for jobs like yours, taken from published UK cost guides. It isn’t a quote. Your actual price depends on things a trade can only see in person, like access and the condition of what’s there.</p></details>
+        <details><summary>Where do the prices come from?</summary><p>Each range comes from published UK cost guides. We record the source and the date we checked it, and adjust prices for London, where work usually costs more.</p></details>
+        <details><summary>Who will contact me?</summary><p>Only trades you agree to hear from. If you ask for quotes and tick the box, we pass your request to up to 3 trades who cover your postcode. They may call or email you.</p></details>
+        <details><summary>Does it cost anything?</summary><p>No. Tradesly is free for homeowners. Trades pay us for each request we pass to them.</p></details>
+        <details><summary>Do I have to hire anyone?</summary><p>No. Compare what the trades offer and choose one, or none.</p></details>
+        <details><summary>What should I check before hiring?</summary><p>Get a written quote and ask about insurance and guarantees. For some jobs, check registration: Gas Safe for gas boilers, a registered electrician for electrics, and MCS for solar panels and heat pumps.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= Category cost-page template (roofing) ================= -->
+  <div data-view="roofing" hidden>
+    <section class="section container" id="roof-prices" aria-labelledby="ct-h" style="padding-top:24px">
+      <div class="fx-sec-head"><h2 id="ct-h">Typical roofing prices</h2><p>Ranges for common roof jobs across the UK. For your own roof, use the price checker above.</p></div>
+      <table class="ct">
+        <caption class="vh">Typical UK price ranges for roofing jobs. Sample figures.</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Typical UK range<span class="fx-sample">Sample</span></th><th scope="col"><span class="vh">Price your job</span></th></tr></thead>
+        <tbody id="ct-body"></tbody>
+      </table>
+      <p class="ct-note">Sample figures for this concept. On the live guide, every range shows its source and the date it was checked.</p>
+    </section>
+
+    <section class="section process" aria-labelledby="factors-h">
+      <div class="container fx-guide-grid">
+        <div>
+          <h2 id="factors-h">What changes the price</h2>
+          <p class="fx-draft">Draft copy, to check against the cited guides</p>
+          <dl class="fx-factors">
+            <div><dt>Size and shape of the roof</dt><dd>Bigger, steeper or more complicated roofs need more materials and more time.</dd></div>
+            <div><dt>Materials</dt><dd>Clay tiles and natural slate usually cost more than concrete tiles.</dd></div>
+            <div><dt>Access and scaffolding</dt><dd>Most roof work needs scaffolding, which can be a large part of the price.</dd></div>
+            <div><dt>What’s underneath</dt><dd>Rotten battens, felt or timbers found once work starts can add to the cost.</dd></div>
+            <div><dt>Where you live</dt><dd>Prices in London are usually higher than elsewhere in the UK.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>Before you hire a roofer</h2>
+          <p class="fx-draft">Draft copy</p>
+          <ul class="fx-check">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Get a written quote that lists the work, the materials and whether scaffolding and waste removal are included.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Ask for proof of public liability insurance.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Ask what guarantee they give, and whether it’s insurance-backed.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>For a full re-roof, ask whether building regulations approval is needed and who arranges it.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Don’t pay the full amount up front.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="rel-h" style="padding-bottom:0">
+      <h2 id="rel-h" style="font-size:clamp(28px,2.6vw,38px)">Related cost guides</h2>
+      <ul class="fx-related">
+        <li><a href="#funnel" data-cat="guttering">Guttering</a></li>
+        <li><a href="#funnel" data-cat="scaffolding">Scaffolding</a></li>
+        <li><a href="#funnel" data-cat="loft-conversions">Lofts &amp; extensions</a></li>
+        <li><a href="#funnel" data-cat="windows-doors">Windows &amp; doors</a></li>
+      </ul>
+    </section>
+
+    <section class="section container faq-grid" aria-labelledby="rfaq-h">
+      <div class="faq-intro"><h2 id="rfaq-h">Roofing questions.</h2></div>
+      <div class="faq-list">
+        <details><summary>Is the price here a quote?</summary><p>No. It’s a typical range from published UK cost guides. A roofer will price your job once they’ve seen it.</p></details>
+        <details><summary>Do I need scaffolding?</summary><p>Most roof work above single-storey height needs scaffolding or another safe way to work at height. Check whether it’s included in each quote.</p></details>
+        <details><summary>How long does a re-roof take?</summary><p>It depends on the size of the roof and the weather. Ask each roofer for a timeline in writing as part of their quote.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="container fx-trades" id="trades" aria-labelledby="trades-h">
+    <div class="closing">
+      <div><h2 id="trades-h">Are you a tradesperson?</h2><p>Buy local leads from homeowners who have already seen a typical price and asked for quotes. Each lead goes to no more than 3 trades.</p></div>
+      <a class="button" href="#trades">How leads work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand" href="#top" data-go-home aria-label="Tradesly home"><svg class="brand-mark" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M17 13v19c0 6 4 8 11 7M7 20h24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M31 2c-9 0-14 5-14 13 9 0 14-5 14-13Z" fill="currentColor"/></svg><span>tradesly</span></a><p>Typical UK prices for home jobs, and up to 3 quotes from local trades if you want them.</p></div>
+      <div class="footer-links">
+        <div><strong>Homeowners</strong><a href="#guides" data-home-anchor>Cost guides</a><a href="#how" data-home-anchor>How it works</a><a href="#questions" data-home-anchor>Your questions</a></div>
+        <div><strong>Tradesly</strong><a href="#trades">For tradespeople</a><a href="mailto:hello@tradesly.co.uk">Get in touch</a><a href="#privacy">Privacy</a><a href="#privacy">Terms</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Tradesly. Prices are guides, not quotes. Trades are independent businesses.</p><p>Concept mock. All prices are samples.</p></div>
+  </div>
+</footer>
+
+<aside class="mock" aria-label="Mock controls">
+  <details id="mock">
+    <summary>Mock states</summary>
+    <div class="mock-body">
+      <p>Concept only. Prices are samples and nothing is sent. Jump to any state:</p>
+      <div class="mock-grid" id="mock-grid">
+        <button type="button" data-state="start">Pick a job</button>
+        <button type="button" data-state="searchEmpty">Search, no match</button>
+        <button type="button" data-state="cat">Trade chosen</button>
+        <button type="button" data-state="question">Tap question</button>
+        <button type="button" data-state="postcodeError">Part postcode error</button>
+        <button type="button" data-state="estimate">Estimate</button>
+        <button type="button" data-state="london">Estimate, London</button>
+        <button type="button" data-state="noPrice">No price data</button>
+        <button type="button" data-state="other">Something else</button>
+        <button type="button" data-state="formErrors">Form errors</button>
+        <button type="button" data-state="sending">Sending</button>
+        <button type="button" data-state="failed">Send failed</button>
+        <button type="button" data-state="sent">Sent</button>
+        <button type="button" data-state="nojs">No-JS fallback</button>
+        <button type="button" data-state="roofing">Roofing cost page</button>
+        <button type="button" data-state="home">Homepage</button>
+      </div>
+      <label><input type="checkbox" id="mock-fail"> Next send fails</label>
+    </div>
+  </details>
+</aside>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PATHS = {arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>', check:'<path d="m5 12 4 4L19 6"/>', chev:'<path d="m6 9 6 6 6-6"/>'};
+const icon = (n, w = 1.6) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;
+
+/* ---------- SAMPLE catalogue in the pricing/jobs.json schema. Every number is a placeholder. ---------- */
+const P = (id, label, low, high) => ({id, label, low, high, factor: null});   // price option
+const F = (id, label, factor) => ({id, label, low: null, high: null, factor}); // factor option
+const N = (id, label) => ({id, label, low: null, high: null, factor: null});   // price option with no data
+const Q = (id, label, role, options) => ({id, label, role, options});
+const SRC = [{url:'', publisher:'Sample cost guide', accessed:'2026-11-04'}];
+const J = (id, category, label, keywords, questions, notes = '') => ({id, category, label, keywords, questions, notes, sources: SRC});
+const storeys = Q('storeys', 'How many storeys?', 'factor', [F('one','Bungalow or one storey',.85), F('two','Two storeys',1), F('three','Three or more',1.3)]);
+const house = (a, b, c) => Q('house', 'What type of house?', 'price', [P('terraced','Terraced',...a), P('semi','Semi-detached',...b), P('detached','Detached',...c)]);
+const beds = (a, b, c) => Q('bedrooms', 'How many bedrooms?', 'price', [P('1-2','1 or 2',...a), P('3','3',...b), P('4','4 or more',...c)]);
+const C = {
+  sample: true,
+  pricing_version: 'sample-0',
+  categories: [
+    {id:'roofing',label:'Roofing'},{id:'boilers',label:'Boilers'},{id:'kitchens',label:'Kitchens'},{id:'bathrooms',label:'Bathrooms'},
+    {id:'garden-landscaping',label:'Gardens'},{id:'windows-doors',label:'Windows & doors'},{id:'electrical',label:'Electrics'},{id:'driveways',label:'Driveways & patios'},
+    {id:'guttering',label:'Guttering'},{id:'fencing',label:'Fencing'},{id:'painting',label:'Painting'},{id:'plastering',label:'Plastering'},
+    {id:'flooring',label:'Flooring'},{id:'drains-plumbing',label:'Plumbing & drains'},{id:'solar',label:'Solar panels'},{id:'heat-pumps',label:'Heat pumps'},
+    {id:'loft-conversions',label:'Lofts & extensions'},{id:'cleaning',label:'Cleaning'},{id:'scaffolding',label:'Scaffolding'}
+  ],
+  regions: [{id:'london', label:'London', factor:1.2, postcode_areas:['E','EC','N','NW','SE','SW','W','WC']}, {id:'south-east', label:'South East', factor:1.1, postcode_areas:['BN','GU','OX','RG']}, {id:'rest-of-uk', label:'Rest of UK', factor:null, postcode_areas:[]}],
+  jobs: [
+    J('roof-repair','roofing','Roof repair',['leak','leaking roof','tiles','slates','ridge'],[Q('scope','What needs fixing?','price',[P('tiles','A few slipped or broken tiles',100,400),P('ridge','Ridge or valley tiles',300,800),P('patch','A larger area',600,1500)]),storeys]),
+    J('re-roof','roofing','Full re-roof',['new roof','roof replacement','replace roof','retile'],[house([5000,8000],[6000,10000],[9000,15000]),Q('material','Which roof covering?','factor',[F('concrete','Concrete tiles',1),F('clay','Clay tiles',1.2),F('slate','Natural slate',1.35)])],'Sample note: usually includes scaffolding, stripping the old roof, new tiles and waste removal.'),
+    J('flat-roof','roofing','Flat roof replacement',['flat roof','felt','epdm','rubber roof','garage roof','grp'],[Q('size','How big is the roof?','price',[P('garage','Garage or porch',1000,2000),P('small','Small extension',2000,3500),P('large','Large extension',3500,6000)]),Q('material','Which material?','factor',[F('felt','Felt',1),F('epdm','Rubber (EPDM)',1.1),F('grp','Fibreglass (GRP)',1.2)])]),
+    J('chimney','roofing','Chimney repair',['chimney','stack','flashing','chimney pot'],[Q('issue','What’s the problem?','price',[N('repoint','Crumbling mortar'),N('flashing','Leak around the chimney'),N('rebuild','Rebuild or removal'),N('unsure','Not sure')])]),
+    J('boiler','boilers','New boiler',['boiler replacement','combi','gas boiler','boiler'],[Q('type','What’s the job?','price',[P('swap','Swap like for like',2000,3000),P('system','System or heat-only boiler',2500,3500),P('convert','Move it or switch to a combi',3000,4500)])],'Sample note: usually includes fitting, flushing the system and registering the boiler.'),
+    J('boiler-service','boilers','Boiler service',['service','annual service','gas safety'],[Q('scope','What do you need?','price',[P('service','A boiler service',70,120),P('cert','Service and gas safety certificate',100,160)])]),
+    J('kitchen','kitchens','New kitchen',['kitchen fitting','kitchen installation','worktops','units'],[Q('size','How big is the kitchen?','price',[P('s','Small',5000,9000),P('m','Medium',9000,15000),P('l','Large',15000,25000)]),Q('finish','Which finish?','factor',[F('budget','Budget',.8),F('mid','Mid-range',1),F('high','High-end',1.6)])]),
+    J('bathroom','bathrooms','New bathroom',['bathroom fitting','shower room','en-suite','ensuite'],[Q('type','Which room?','price',[P('shower','Shower room or en-suite',4000,7000),P('family','Family bathroom',6000,10000),P('large','Large bathroom',9000,15000)])]),
+    J('garden-tidy','garden-landscaping','Garden tidy-up',['garden clearance','overgrown','pruning','hedge'],[Q('size','How big is the garden?','price',[P('small','Small',150,300),P('medium','Medium',300,600),P('large','Large',600,1200)]),Q('state','How overgrown is it?','factor',[F('light','A bit untidy',1),F('heavy','Very overgrown',1.5)])]),
+    J('landscaping','garden-landscaping','Garden landscaping',['landscaper','garden design','redesign','landscape gardener'],[Q('size','How big is the garden?','price',[P('small','Small',3000,8000),P('medium','Medium',8000,15000),P('large','Large',15000,30000)])]),
+    J('turf','garden-landscaping','New lawn',['turf','turfing','grass','lawn'],[Q('size','How big is the lawn?','price',[P('s','Up to 30 m²',400,800),P('m','30 to 80 m²',800,1800),P('l','Over 80 m²',1800,3500)])]),
+    J('windows','windows-doors','Replacement windows',['double glazing','upvc windows','glazing','window'],[Q('count','How many windows?','price',[P('1-3','1 to 3',1000,3000),P('4-7','4 to 7',3000,6000),P('8','8 or more',6000,10000)]),Q('frame','Which frames?','factor',[F('upvc','uPVC',1),F('alu','Aluminium',1.5),F('timber','Timber',1.7)])]),
+    J('front-door','windows-doors','New front door',['door','composite door','front door'],[Q('type','Which kind of door?','price',[P('upvc','uPVC',600,1000),P('composite','Composite',1000,2000),P('timber','Timber',1500,3000)])]),
+    J('rewire','electrical','Full rewire',['rewiring','electrician','wiring'],[beds([3000,5000],[4000,7000],[6000,10000])]),
+    J('ev-charger','electrical','EV charger installation',['car charger','electric car','ev'],[Q('parking','Where will it go?','price',[P('drive','On a driveway next to the house',800,1200),P('far','In a garage or further away',1000,1600)])]),
+    J('consumer-unit','electrical','Fuse box upgrade',['consumer unit','fuse board','fusebox'],[Q('scope','What’s needed?','price',[P('swap','A straight replacement',400,700),P('extra','Replacement plus new circuits',700,1100)])]),
+    J('driveway','driveways','New driveway',['block paving','tarmac','resin','gravel drive'],[Q('size','How many cars?','price',[P('1','1 car',2000,4000),P('2','2 cars',4000,7000),P('3','3 or more',7000,12000)]),Q('surface','Which surface?','factor',[F('gravel','Gravel',.6),F('tarmac','Tarmac',.9),F('block','Block paving',1),F('resin','Resin',1.2)])]),
+    J('patio','driveways','New patio',['paving','slabs','porcelain','patio'],[Q('size','How big is the patio?','price',[P('s','Up to 15 m²',1500,3000),P('m','15 to 30 m²',3000,5000),P('l','Over 30 m²',5000,9000)])]),
+    J('gutter-replace','guttering','Gutter replacement',['gutters','guttering','downpipe','fascia','soffit'],[house([500,1000],[700,1300],[1000,2000]),Q('material','Which material?','factor',[F('upvc','Plastic (uPVC)',1),F('metal','Aluminium or cast iron',1.8)])]),
+    J('gutter-clean','guttering','Gutter cleaning',['gutter clean','blocked gutter','moss'],[house([50,100],[70,130],[100,200])]),
+    J('fence','fencing','New fence',['fence panels','fencing','garden fence','fence posts'],[Q('length','How long is the fence?','price',[P('s','Up to 10 metres',600,1200),P('m','10 to 25 metres',1200,3000),P('l','Over 25 metres',3000,6000)]),Q('type','Which type?','factor',[F('panel','Standard panels',1),F('concrete','Panels with concrete posts',1.2),F('closeboard','Closeboard',1.3)])]),
+    J('interior-paint','painting','Interior painting',['decorating','decorator','painter','walls'],[Q('scope','How much needs painting?','price',[P('room','One room',300,600),P('rooms','2 or 3 rooms',800,1800),P('house','The whole house',2500,5000)])]),
+    J('exterior-paint','painting','Exterior painting',['masonry paint','render','outside painting'],[house([1000,2000],[1500,3000],[2500,5000]),storeys]),
+    J('plastering','plastering','Plastering',['skim','skimming','replaster','plasterer'],[Q('scope','How much needs plastering?','price',[P('wall','One wall or ceiling',200,400),P('room','One room',500,1000),P('rooms','Several rooms',1500,3500)])]),
+    J('flooring','flooring','New flooring',['laminate','carpet','vinyl','wood floor','floor fitting'],[Q('size','How much floor?','price',[P('room','One room',400,1000),P('rooms','2 or 3 rooms',1000,2500),P('floor','A whole floor',2500,5000)]),Q('type','Which flooring?','factor',[F('carpet','Carpet',.8),F('laminate','Laminate or vinyl',1),F('wood','Engineered wood',1.5)])]),
+    J('blocked-drain','drains-plumbing','Blocked drain',['drain','unblock','blocked toilet','drainage'],[Q('where','Where is the blockage?','price',[P('inside','Sink, bath or toilet',80,150),P('outside','Outside drain',100,250),P('repeat','It keeps coming back',200,400)])]),
+    J('leak','drains-plumbing','Leak repair',['plumber','leaking pipe','dripping','burst pipe'],[Q('where','Where is the leak?','price',[P('tap','A tap or toilet',80,150),P('pipe','A pipe under a floor or behind a wall',150,400),N('unsure','Not sure')])]),
+    J('solar','solar','Solar panels',['solar pv','panels','solar battery'],[Q('size','How big a system?','price',[P('s','Up to 8 panels',4000,6000),P('m','9 to 12 panels',6000,8000),P('l','13 or more',8000,11000)]),Q('battery','Add a battery?','factor',[F('no','No battery',1),F('yes','With a battery',1.5)])]),
+    J('heat-pump','heat-pumps','Air source heat pump',['heat pump','ashp','air source'],[Q('home','What size is the home?','price',[P('s','Flat or small house',8000,11000),P('m','3-bedroom house',10000,14000),P('l','4 bedrooms or more',12000,18000)])]),
+    J('loft-conversion','loft-conversions','Loft conversion',['loft','dormer','attic'],[Q('type','Which type?','price',[P('velux','Roof windows only',20000,35000),P('dormer','Dormer',35000,55000),P('hip','Hip to gable or mansard',50000,75000)])]),
+    J('extension','loft-conversions','Single-storey extension',['extension','rear extension','kitchen extension','builder'],[Q('size','How big?','price',[P('s','Up to 15 m²',25000,40000),P('m','15 to 30 m²',40000,70000),P('l','Over 30 m²',70000,110000)])]),
+    J('deep-clean','cleaning','Deep clean',['cleaner','one-off clean','end of tenancy','cleaning'],[beds([150,300],[250,450],[400,700])]),
+    J('scaffolding','scaffolding','Scaffolding hire',['scaffold','scaffolder','scaffold tower'],[Q('scope','How much of the house?','price',[P('side','One side',600,1200),P('two','Front and back',1200,2500),P('all','The whole house',2500,4500)]),Q('time','For how long?','factor',[F('short','Up to 4 weeks',1),F('long','Longer than 4 weeks',1.3)])])
+  ]
+};
+const jobById = Object.fromEntries(C.jobs.map(j => [j.id, j]));
+const catById = Object.fromEntries(C.categories.map(c => [c.id, c]));
+const jobsIn = id => C.jobs.filter(j => j.category === id);
+
+/* ---------- Estimate contract (see concept doc) ---------- */
+const money = v => new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:0}).format(v);
+const roundPrice = v => { const step = v < 1000 ? 10 : v < 10000 ? 50 : 500; return Math.round(v / step) * step; };
+function estimate(job, answers, region) {
+  const priceQ = job.questions.find(q => q.role === 'price');
+  const opt = priceQ && priceQ.options.find(o => o.id === answers[priceQ.id]);
+  if (!opt || opt.low == null || opt.high == null) return null;
+  const factorQs = job.questions.filter(q => q.role === 'factor');
+  let f = 1, fMin = 1, fMax = 1;
+  for (const q of factorQs) {
+    const o = q.options.find(x => x.id === answers[q.id]);
+    if (o && o.factor) f *= o.factor;
+    const fs = q.options.map(x => x.factor || 1);
+    fMin *= Math.min(...fs); fMax *= Math.max(...fs);
+  }
+  const r = region ? region.factor : 1;
+  const rMax = Math.max(1, ...C.regions.map(x => x.factor || 1));
+  const priced = priceQ.options.filter(o => o.low != null);
+  return {
+    low: roundPrice(opt.low * f * r), high: roundPrice(opt.high * f * r),
+    min: roundPrice(Math.min(...priced.map(o => o.low)) * fMin),
+    max: roundPrice(Math.max(...priced.map(o => o.high)) * fMax * rMax)
+  };
+}
+function parsePostcode(raw) {
+  const v = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!v) return {error: 'Enter your postcode, like SW1A 1AA.'};
+  if (/^[A-Z]{1,2}\d[A-Z\d]?$/.test(v)) return {error: 'Enter your full postcode, including the last part, like BS6 5AA.'};
+  const m = v.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
+  if (!m) return {error: 'Enter a full UK postcode, like SW1A 1AA.'};
+  const area = m[1].match(/^[A-Z]+/)[0];
+  if (['JE', 'GY', 'IM'].includes(area)) return {error: 'We can only price jobs in England, Scotland, Wales and Northern Ireland for now.'};
+  return {value: `${m[1]} ${m[2]}`, outward: m[1], area};
+}
+const regionFor = pc => C.regions.find(r => r.factor && r.postcode_areas.includes(pc.area)) || null;
+
+/* ---------- Funnel state ---------- */
+const S = {view:'home', pane:'job', mode:'job', cat:null, job:null, q:0, answers:{}, pc:null, other:'', hist:[]};
+const funnel = $('#funnel');
+const panes = Object.fromEntries($$('.fn-pane', funnel).map(p => [p.dataset.pane, p]));
+const snapshot = () => ({pane:S.pane, q:S.q, cat:S.cat});
+
+function go(pane, mutate) {
+  S.hist.push(snapshot());
+  if (mutate) mutate();
+  S.pane = pane;
+  render('fwd', true);
+}
+function back() {
+  const h = S.hist.pop();
+  if (!h) return;
+  Object.assign(S, h);
+  render('back', true);
+}
+function render(dir, focus) {
+  if (S.pane === 'cat') renderCat();
+  if (S.pane === 'q') renderQuestion();
+  if (S.pane === 'estimate') renderEstimate();
+  for (const [name, el] of Object.entries(panes)) {
+    const on = name === S.pane;
+    el.hidden = !on;
+    el.classList.remove('is-fwd', 'is-back');
+    if (on && dir) { void el.offsetWidth; el.classList.add(dir === 'back' ? 'is-back' : 'is-fwd'); }
+  }
+  renderHead();
+  $('.fx-hero').classList.toggle('is-started', S.hist.length > 0 || !['job', 'cat'].includes(S.pane));
+  if (focus) focusPane();
+}
+function stepInfo() {
+  const job = jobById[S.job];
+  const total = S.mode === 'other' ? 3 : 2 + (job ? job.questions.length : 0);
+  if (S.pane === 'job' || S.pane === 'cat') return {cur: 1, total: null};
+  if (S.pane === 'other') return {cur: 2, total: 3};
+  if (S.pane === 'q') return {cur: 2 + S.q, total};
+  if (S.pane === 'postcode') return {cur: total, total};
+  return {cur: null, total};
+}
+function renderHead() {
+  const show = S.hist.length > 0 && S.pane !== 'nojs';
+  $('#fn-head').hidden = !show;
+  $('#fn-progress').hidden = !show;
+  if (!show) return;
+  const info = stepInfo();
+  const ctx = S.pane === 'job' ? 'All jobs' : S.pane === 'cat' ? catById[S.cat].label : S.mode === 'other' ? 'Something else' : (jobById[S.job] || {}).label;
+  $('#fn-context').textContent = ctx || '';
+  $('#fn-count').textContent = info.cur == null ? 'Your price' : info.total ? `Step ${info.cur} of ${info.total}` : '';
+  const ratio = info.cur == null ? 1 : info.total ? info.cur / info.total : .12;
+  $('#fn-progress span').style.transform = `scaleX(${ratio})`;
+}
+function focusPane() {
+  const target = S.pane === 'estimate' ? $('#est-h') : panes[S.pane].querySelector('[data-focus]');
+  if (target) target.focus({preventScroll: true});
+  const top = funnel.getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight - 160) funnel.scrollIntoView({block: 'start', behavior: reduced() ? 'auto' : 'smooth'});
+}
+
+/* ---------- Step 1: search and trades ---------- */
+const search = $('#fn-search');
+const MOBILE_CHIPS = 8;
+function renderChips() {
+  const chips = C.categories.map((c, i) => `<button type="button" class="fn-chip${i >= MOBILE_CHIPS ? ' is-extra' : ''}" data-cat="${c.id}">${esc(c.label)}</button>`);
+  chips.push(`<button type="button" class="fn-chip fn-chip--more" aria-expanded="false" id="fn-more">All ${C.categories.length} trades ${icon('chev', 1.8)}</button>`);
+  $('#fn-chips').innerHTML = chips.join('');
+}
+let hits = [];
+function runSearch(raw) {
+  const q = raw.trim().toLowerCase();
+  const results = $('#fn-results'), browse = $('#fn-browse'), status = $('#fn-status');
+  if (!q) { results.hidden = true; results.innerHTML = ''; browse.hidden = false; status.textContent = ''; hits = []; return; }
+  const terms = q.split(/\s+/);
+  hits = C.jobs.filter(j => { const hay = [j.label, catById[j.category].label, ...j.keywords].join(' ').toLowerCase(); return terms.every(t => hay.includes(t)); }).slice(0, 6);
+  results.hidden = false;
+  if (hits.length) {
+    browse.hidden = true;
+    results.innerHTML = `<ul class="fn-results">${hits.map(j => `<li><button type="button" class="fn-result" data-job="${j.id}"><span><strong>${esc(j.label)}</strong><small>${esc(catById[j.category].label)}</small></span>${icon('arrow')}</button></li>`).join('')}</ul>`;
+    status.textContent = `${hits.length} ${hits.length === 1 ? 'job matches' : 'jobs match'}.`;
+  } else {
+    browse.hidden = false;
+    results.innerHTML = `<div class="fn-empty"><p><strong>No jobs match “${esc(raw.trim())}”.</strong> Try another word, choose a trade below, or describe the job yourself.</p><button type="button" class="fn-link" data-other>Describe your job</button></div>`;
+    status.textContent = 'No jobs match. You can describe the job yourself.';
+  }
+}
+search.addEventListener('input', () => runSearch(search.value));
+search.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { const first = $('#fn-results button'); if (first) { e.preventDefault(); first.focus(); } }
+  if (e.key === 'Enter') { e.preventDefault(); if (hits[0]) pickJob(hits[0].id); }
+});
+$('#fn-results').addEventListener('keydown', e => {
+  if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+  const list = $$('#fn-results .fn-result'); const i = list.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  if (e.key === 'ArrowUp' && i === 0) search.focus(); else list[Math.max(0, Math.min(list.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+});
+
+function pickCategory(id) {
+  const list = jobsIn(id);
+  if (list.length === 1) return pickJob(list[0].id);
+  go('cat', () => { S.cat = id; });
+}
+function pickJob(id) {
+  const job = jobById[id];
+  go(job.questions.length ? 'q' : 'postcode', () => { S.mode = 'job'; S.job = id; S.q = 0; S.answers = {}; });
+}
+function renderCat() {
+  const cat = catById[S.cat];
+  const onOwnPage = S.view === 'roofing' && S.cat === 'roofing';
+  panes.cat.innerHTML = `<h2 class="fn-h" tabindex="-1" data-focus id="cat-h">${onOwnPage ? 'Which roofing job?' : 'Which job is closest?'}</h2>
+    <div class="fn-options" role="group" aria-labelledby="cat-h">${jobsIn(cat.id).map(j => `<button type="button" class="fn-opt" data-job="${j.id}" aria-pressed="${S.job === j.id}">${esc(j.label)}${icon(S.job === j.id ? 'check' : 'arrow')}</button>`).join('')}</div>
+    <div class="fn-alt">${onOwnPage ? '<button type="button" class="fn-link" data-all-jobs>Not a roofing job? Search all jobs</button>' : ''}<button type="button" class="fn-link" data-other>Not listed? Describe your job</button></div>`;
+}
+function renderQuestion() {
+  const q = jobById[S.job].questions[S.q];
+  panes.q.innerHTML = `<h2 class="fn-h" tabindex="-1" data-focus id="q-h">${esc(q.label)}</h2>
+    <div class="fn-options" role="group" aria-labelledby="q-h">${q.options.map(o => { const on = S.answers[q.id] === o.id; return `<button type="button" class="fn-opt" data-opt="${o.id}" aria-pressed="${on}">${esc(o.label)}${icon(on ? 'check' : 'arrow')}</button>`; }).join('')}</div>`;
+}
+function answer(optId) {
+  const job = jobById[S.job];
+  const q = job.questions[S.q];
+  S.answers[q.id] = optId;
+  if (S.q < job.questions.length - 1) go('q', () => { S.q += 1; });
+  else go('postcode');
+}
+
+funnel.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t || !funnel.contains(t)) return;
+  if (t.id === 'fn-back') return back();
+  if (t.id === 'fn-more') { const open = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', String(open)); t.childNodes[0].nodeValue = open ? 'Fewer trades ' : `All ${C.categories.length} trades `; $('#fn-chips').classList.toggle('is-open', open); return; }
+  if (t.dataset.cat) return pickCategory(t.dataset.cat);
+  if (t.dataset.job) return pickJob(t.dataset.job);
+  if (t.dataset.opt) return answer(t.dataset.opt);
+  if ('other' in t.dataset) return go('other', () => { S.mode = 'other'; S.job = null; S.answers = {}; });
+  if ('allJobs' in t.dataset) return go('job');
+  if ('change' in t.dataset) return changeAnswers();
+});
+function changeAnswers() {
+  if (S.mode === 'other') return go('other');
+  const job = jobById[S.job];
+  if (job.questions.length) go('q', () => { S.q = 0; }); else go('postcode');
+}
+
+/* ---------- Something else and postcode ---------- */
+$('#other-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const field = $('#other-text'), err = $('#other-err'), text = field.value.trim();
+  if (text.length < 10) { err.textContent = 'Describe the job in a few words, so trades know what it is.'; field.setAttribute('aria-invalid', 'true'); field.focus(); return; }
+  err.textContent = ''; field.removeAttribute('aria-invalid');
+  go('postcode', () => { S.other = text; });
+});
+$('#pc-form').addEventListener('submit', e => { e.preventDefault(); submitPostcode(); });
+function submitPostcode() {
+  const field = $('#pc'), err = $('#pc-err'), result = parsePostcode(field.value);
+  if (result.error) { err.textContent = result.error; field.setAttribute('aria-invalid', 'true'); field.focus(); return false; }
+  err.textContent = ''; field.removeAttribute('aria-invalid'); field.value = result.value;
+  go('estimate', () => { S.pc = result; });
+  return true;
+}
+
+/* ---------- Estimate reveal ---------- */
+function renderEstimate() {
+  const job = S.mode === 'other' ? null : jobById[S.job];
+  const region = regionFor(S.pc);
+  const est = job ? estimate(job, S.answers, region) : null;
+  const tags = job
+    ? [job.label, ...job.questions.map(q => (q.options.find(o => o.id === S.answers[q.id]) || {}).label).filter(Boolean)]
+    : [S.other.length > 48 ? S.other.slice(0, 46).trim() + '…' : S.other];
+  tags.push(S.pc.value);
+  const answers = `<div class="est-answers"><ul aria-label="Your answers">${tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><button type="button" class="fn-link" data-change>Change answers</button></div>`;
+  let html;
+  if (est) {
+    const span = Math.max(1, est.max - est.min);
+    const left = Math.max(0, Math.min(96, (est.low - est.min) / span * 100));
+    const width = Math.max(4, Math.min(100 - left, (est.high - est.low) / span * 100));
+    html = `<div class="est-top">
+        <h2 class="est-h" id="est-h" tabindex="-1"><span class="est-label">Typical ${region ? esc(region.label) : 'UK'} price</span><span class="est-figure"><span>${money(est.low)}</span><span aria-hidden="true">–</span><span class="vh">to</span><span>${money(est.high)}</span></span><span class="vh">(sample figures)</span></h2>
+        <span class="fx-sample" aria-hidden="true">Sample figures</span>
+      </div>
+      <figure class="est-tape">
+        <div class="est-track" aria-hidden="true"><div class="est-ruler"></div><div class="est-band" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></div></div>
+        <div class="est-scale" aria-hidden="true"><span>${money(est.min)}</span><span>${money(est.max)}</span></div>
+        <figcaption class="est-caption">Shaded: your estimate, within the full range for this job (${money(est.min)} to ${money(est.max)}).</figcaption>
+      </figure>
+      ${answers}
+      <details class="est-sources"><summary>Where this price comes from ${icon('chev', 1.8)}</summary>${job.notes ? `<p>${esc(job.notes)}</p>` : ''}<p>${region ? `Includes a ${esc(region.label)} price adjustment. ` : ''}A guide from published UK cost guides, not a quote.</p><ul>${job.sources.map(x => `<li>${esc(x.publisher)}, checked ${new Date(x.accessed).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})}</li>`).join('')}</ul></details>`;
+  } else {
+    const label = job ? job.label : 'Your job';
+    html = `<div class="est-top"><h2 class="est-h" id="est-h" tabindex="-1"><span class="est-label">${esc(label)}</span><span class="est-figure est-figure--none">Prices vary</span></h2></div>
+      <p class="est-none">${job ? 'This job depends too much on what a trade finds to give a typical range.' : 'We don’t have a typical price for this job yet.'} Local trades can price it properly once they know more.</p>
+      ${answers}`;
+  }
+  $('#est-slot').innerHTML = html;
+  $$('[data-outward]').forEach(n => { n.textContent = S.pc.outward; });
+}
+
+/* ---------- Quote form ---------- */
+const form = $('#qf-form'), submitBtn = $('#qf-submit');
+const MOCK = {fail: false, hold: false};
+let sending = false, sendTimer = 0;
+const FIELDS = [
+  {id:'qf-name', err:'qf-name-err', check: () => $('#qf-name').value.trim().length >= 2, msg:'Enter your name.'},
+  {id:'qf-phone', err:'qf-phone-err', check: () => /^(?:\+44|0044|0)\d{9,10}$/.test($('#qf-phone').value.replace(/[\s()-]/g, '')), msg:'Enter a UK phone number, like 07700 900123.'},
+  {id:'qf-email', err:'qf-email-err', check: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#qf-email').value.trim()), msg:'Enter an email address, like name@example.com.'},
+  {id:'qf-time-asap', err:'qf-time-err', group:'timeframe', check: () => !!form.querySelector('[name=timeframe]:checked'), msg:'Choose when you’d like the work done.'},
+  {id:'qf-own-yes', err:'qf-own-err', group:'homeowner', check: () => !!form.querySelector('[name=homeowner]:checked'), msg:'Tell us whether you own the property.'},
+  {id:'qf-consent', err:'qf-consent-err', check: () => $('#qf-consent').checked, msg:'Tick the box so we can share your request with local trades.'}
+];
+function clearErrors() {
+  FIELDS.forEach(f => { $('#' + f.err).textContent = ''; (f.group ? $$(`[name=${f.group}]`, form) : [$('#' + f.id)]).forEach(n => n.removeAttribute('aria-invalid')); });
+  $('#qf-summary').hidden = true;
+}
+function validate() {
+  clearErrors();
+  const bad = FIELDS.filter(f => !f.check());
+  bad.forEach(f => { $('#' + f.err).textContent = f.msg; (f.group ? $$(`[name=${f.group}]`, form) : [$('#' + f.id)]).forEach(n => n.setAttribute('aria-invalid', 'true')); });
+  if (!bad.length) return true;
+  $('#qf-sum-list').innerHTML = bad.map(f => `<li><a href="#${f.id}" data-field="${f.id}">${esc(f.msg.replace(/\.$/, ''))}</a></li>`).join('');
+  const summary = $('#qf-summary'); summary.hidden = false; summary.focus();
+  return false;
+}
+$('#qf-summary').addEventListener('click', e => { const a = e.target.closest('a[data-field]'); if (!a) return; e.preventDefault(); $('#' + a.dataset.field).focus(); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (sending) return;                       // double-submit lock
+  $('#qf-fail').hidden = true;
+  if (!validate()) return;
+  sending = true;
+  submitBtn.setAttribute('aria-busy', 'true');
+  submitBtn.setAttribute('aria-disabled', 'true');
+  submitBtn.innerHTML = '<span class="fx-spin" aria-hidden="true"></span>Sending your request…';
+  $('#qf-status').textContent = 'Sending your request.';
+  if (MOCK.hold) return;                     // mock "Sending" state stays put
+  sendTimer = setTimeout(() => {             // stands in for POST /api/lead
+    resetButton();
+    if (MOCK.fail) { MOCK.fail = false; $('#mock-fail').checked = false; const fail = $('#qf-fail'); fail.hidden = false; fail.focus(); $('#qf-status').textContent = ''; }
+    else showDone();
+  }, 1300);
+});
+function resetButton() {
+  sending = false; clearTimeout(sendTimer);
+  submitBtn.removeAttribute('aria-busy'); submitBtn.removeAttribute('aria-disabled');
+  submitBtn.textContent = 'Request my quotes';
+}
+function showDone() {
+  const ref = 'TQ-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  $('#qf-ref').textContent = ref;
+  $('#qf').hidden = true;
+  const done = $('#qf-done'); done.hidden = false;
+  $('#qf-status').textContent = '';
+  $('#done-h').focus({preventScroll: true});
+  done.scrollIntoView({block: 'start', behavior: reduced() ? 'auto' : 'smooth'});
+}
+function resetForm(keepContact) {
+  resetButton(); clearErrors(); MOCK.hold = false;
+  $('#qf-fail').hidden = true; $('#qf').hidden = false; $('#qf-done').hidden = true;
+  if (!keepContact) ['qf-name', 'qf-phone', 'qf-email'].forEach(id => { $('#' + id).value = ''; });
+  $$('[name=timeframe],[name=homeowner]', form).forEach(n => { n.checked = false; });
+  $('#qf-consent').checked = false;          // consent is per request, never carried over
+}
+$('#qf-again').addEventListener('click', () => { resetFunnel({keepContact: true}); render(null, false); search.focus({preventScroll: true}); funnel.scrollIntoView({block:'start', behavior: reduced() ? 'auto' : 'smooth'}); });
+
+/* ---------- Views, index and cost-page table ---------- */
+function resetFunnel({keepContact = false} = {}) {
+  Object.assign(S, {pane:'job', mode:'job', cat:null, job:null, q:0, answers:{}, pc:null, other:'', hist:[]});
+  search.value = ''; runSearch('');
+  $('#pc').value = ''; $('#pc-err').textContent = ''; $('#pc').removeAttribute('aria-invalid');
+  $('#other-text').value = ''; $('#other-err').textContent = '';
+  resetForm(keepContact);
+  if (S.view === 'roofing') { S.cat = 'roofing'; S.pane = 'cat'; }
+}
+function setView(v) {
+  S.view = v;
+  $$('[data-view]').forEach(el => { el.hidden = el.dataset.view !== v; });
+  $('#hero-title').textContent = v === 'roofing' ? 'Roofing costs in the UK' : 'What should your job cost?';
+  $('#hero-lede').textContent = v === 'roofing'
+    ? 'Check a typical price for your roof job in a few taps. Then get up to 3 quotes from local roofers if you want them.'
+    : 'See what home jobs typically cost in a few taps. Then get up to 3 local quotes if you want them.';
+  document.title = (v === 'roofing' ? 'Roofing costs in the UK' : 'Instant quotes concept') + ' | Tradesly';
+  resetFunnel();
+  render(null, false);
+  renderExample(v === 'roofing' ? ['re-roof', {house:'semi', material:'concrete'}] : ['boiler', {type:'swap'}]);
+  scrollTo({top: 0});
+}
+function renderExample([id, answers]) {   // the example card is computed from the same catalogue as the funnel
+  const job = jobById[id], e = estimate(job, answers, null);
+  const labels = job.questions.map(q => q.options.find(o => o.id === answers[q.id]).label).map(l => l.charAt(0).toLowerCase() + l.slice(1));
+  $('.fx-example-job').textContent = [job.label, ...labels].join(', ');
+  $('.fx-example-fig').innerHTML = `${money(e.low)} <span aria-hidden="true">–</span><span class="vh">to</span> ${money(e.high)}`;
+  const span = e.max - e.min;
+  const band = $('.fx-example .est-band');
+  band.style.left = `${(e.low - e.min) / span * 100}%`; band.style.width = `${Math.max(4, (e.high - e.low) / span * 100)}%`;
+}
+function renderIndex() {
+  $('#idx').innerHTML = C.categories.map(c => `<div class="idx-cat"><h3><a href="#funnel" ${c.id === 'roofing' ? 'data-view-link="roofing"' : `data-cat="${c.id}"`}>${esc(c.label)}</a></h3><ul>${jobsIn(c.id).map(j => `<li><a href="#funnel" data-job="${j.id}">${esc(j.label)}</a></li>`).join('')}</ul></div>`).join('');
+}
+function renderCostTable() {
+  $('#ct-body').innerHTML = jobsIn('roofing').map(j => {
+    const pq = j.questions.find(q => q.role === 'price');
+    const priced = pq.options.filter(o => o.low != null);
+    const range = priced.length ? `${money(Math.min(...priced.map(o => o.low)))} to ${money(Math.max(...priced.map(o => o.high)))}` : 'Prices vary';
+    return `<tr><th scope="row">${esc(j.label)}</th><td class="ct-range">${range}</td><td><a class="button outline" href="#funnel" data-job="${j.id}">Price it<span class="ct-btn-long vh"> (${esc(j.label)})</span></a></td></tr>`;
+  }).join('');
+}
+function startFromOutside(fn) {   // index, table and related links preselect the funnel
+  resetFunnel();
+  S.hist = [{pane: S.pane, q: 0, cat: S.cat}];
+  fn();
+  render('fwd', true);
+  funnel.scrollIntoView({block:'start', behavior: reduced() ? 'auto' : 'smooth'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || funnel.contains(a)) return;
+  if (a.dataset.viewLink === 'roofing') { e.preventDefault(); return setView('roofing'); }
+  if ('goHome' in a.dataset) { e.preventDefault(); if (S.view !== 'home') setView('home'); else scrollTo({top: 0, behavior: reduced() ? 'auto' : 'smooth'}); return; }
+  if ('homeAnchor' in a.dataset && S.view !== 'home') { e.preventDefault(); setView('home'); $(a.getAttribute('href')).scrollIntoView(); return; }
+  if ('priceAJob' in a.dataset) { e.preventDefault(); funnel.scrollIntoView({block:'start', behavior: reduced() ? 'auto' : 'smooth'}); (S.pane === 'job' ? search : (panes[S.pane].querySelector('[data-focus]') || $('#est-h'))).focus({preventScroll: true}); return; }
+  if (a.dataset.job) {
+    e.preventDefault();
+    const job = jobById[a.dataset.job];
+    return startFromOutside(() => { S.mode = 'job'; S.job = job.id; S.cat = job.category; S.pane = job.questions.length ? 'q' : 'postcode'; });
+  }
+  if (a.dataset.cat) {
+    e.preventDefault();
+    const list = jobsIn(a.dataset.cat);
+    return startFromOutside(() => { if (list.length === 1) { S.job = list[0].id; S.pane = 'q'; } else { S.cat = a.dataset.cat; S.pane = 'cat'; } });
+  }
+});
+
+/* ---------- Mobile navigation (same behaviour as live app.js) ---------- */
+const menuButton = $('.menu-toggle'), navigation = $('#navigation');
+function setMenu(open) { menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); navigation.classList.toggle('open', open); }
+menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+navigation.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && navigation.classList.contains('open')) { setMenu(false); menuButton.focus(); } });
+
+/* ---------- Mock state jumps ---------- */
+function prime(jobId, answers, postcode) {
+  if (S.view !== 'home') setView('home');
+  resetFunnel();
+  const job = jobById[jobId];
+  S.mode = 'job'; S.job = jobId; S.answers = {...answers}; S.cat = job.category;
+  S.hist = [{pane:'job', q:0, cat:null}, ...job.questions.map((_, i) => ({pane:'q', q:i, cat:job.category})), {pane:'postcode', q:job.questions.length - 1, cat:job.category}];
+  S.pc = parsePostcode(postcode); $('#pc').value = S.pc.value;
+  S.pane = 'estimate';
+  render('fwd', true);
+}
+function fillSample() {
+  $('#qf-name').value = 'Sample Name'; $('#qf-phone').value = '07700 900123'; $('#qf-email').value = 'name@example.com';
+  $('#qf-time-asap').checked = true; $('#qf-own-yes').checked = true; $('#qf-consent').checked = true;
+}
+const submitForm = () => form.requestSubmit();
+const DEMO = {house:'semi', material:'clay'};
+const STATES = {
+  start() { setView('home'); },
+  searchEmpty() { setView('home'); search.value = 'trampoline'; runSearch(search.value); search.focus(); },
+  cat() { setView('home'); go('cat', () => { S.cat = 'roofing'; }); },
+  question() { setView('home'); pickJob('re-roof'); },
+  postcodeError() { setView('home'); resetFunnel(); S.mode = 'job'; S.job = 're-roof'; S.answers = {...DEMO}; S.hist = [{pane:'job'}, {pane:'q', q:0}, {pane:'q', q:1}]; S.pane = 'postcode'; render('fwd', false); $('#pc').value = 'BS6'; submitPostcode(); },
+  estimate() { prime('re-roof', DEMO, 'BS6 5AA'); },
+  london() { prime('re-roof', DEMO, 'SW4 7AA'); },
+  noPrice() { prime('chimney', {issue:'flashing'}, 'LS6 2AB'); },
+  other() { setView('home'); go('other', () => { S.mode = 'other'; }); $('#other-text').value = 'Replace a cracked bathroom tile and regrout the shower'; },
+  formErrors() { prime('re-roof', DEMO, 'BS6 5AA'); submitForm(); },
+  sending() { prime('re-roof', DEMO, 'BS6 5AA'); fillSample(); MOCK.hold = true; submitForm(); submitBtn.focus(); },
+  failed() { prime('re-roof', DEMO, 'BS6 5AA'); fillSample(); MOCK.fail = true; submitForm(); },
+  sent() { prime('re-roof', DEMO, 'BS6 5AA'); fillSample(); showDone(); },
+  nojs() { setView('home'); S.pane = 'nojs'; render(null, true); },
+  roofing() { setView('roofing'); },
+  home() { setView('home'); }
+};
+$('#mock-grid').addEventListener('click', e => { const b = e.target.closest('[data-state]'); if (!b) return; STATES[b.dataset.state](); });
+$('#mock-fail').addEventListener('change', e => { MOCK.fail = e.target.checked; });
+
+/* ---------- Boot ---------- */
+renderChips();
+renderIndex();
+renderCostTable();
+$('#nj-job').innerHTML = '<option value="">Choose a job</option>' + C.categories.map(c => `<optgroup label="${esc(c.label)}">${jobsIn(c.id).map(j => `<option value="${j.id}">${esc(j.label)}</option>`).join('')}</optgroup>`).join('') + '<option value="other">Something else</option>';
+const initial = new URLSearchParams(location.search).get('state');
+renderExample(['boiler', {type:'swap'}]);
+if (initial && STATES[initial]) STATES[initial](); else render(null, false);
+})();
+</script>
+</body>
+</html>

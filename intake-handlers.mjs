@@ -1,4 +1,4 @@
-import { LAUNCH, isLaunchPostcode, isLaunchOutward } from './launch-config.mjs';
+import { LAUNCH, CATEGORIES, isLaunchOutward } from './launch-config.mjs';
 /* Tradesly intake handlers — pure functions, no HTTP coupling.
  * Used by serve.mjs (dev) and a Cloudflare Worker (prod).
  * Storage: filesystem in dev, Workers KV in prod (swap writeJSON only).
@@ -26,10 +26,7 @@ const PATHS = {
 };
 
 // ─── Allowed niches (must match niche_slug values in HTML forms) ──
-const VALID_NICHES = new Set([
-  'heat-pumps', 'loft-conversions', 'solar', 'driveways',
-  'garden-landscaping', 'scaffolding', 'cleaning', 'drains-plumbing',
-]);
+const VALID_NICHES = new Set(CATEGORIES);
 
 // ─── Allowed tier values for buyer applications ──
 const VALID_TIERS = new Set(['T1', 'T2', 'T3', 'T4']);
@@ -106,8 +103,6 @@ export async function handleLead(payload, meta = {}) {
   const { niche_slug, postcode, email, problem, gdpr_consent, gdpr_consent_at } = payload;
 
   if (!niche_slug || !VALID_NICHES.has(niche_slug)) return badRequest('niche_slug missing or invalid');
-  if (niche_slug !== LAUNCH.niche) return badRequest('This launch covers garden and landscaping enquiries only.');
-  if (!isLaunchPostcode(postcode)) return badRequest('This launch covers BS postcode areas only.');
   if (!postcode || typeof postcode !== 'string') return badRequest('postcode missing');
   if (!UK_POSTCODE.test(postcode.trim().toUpperCase())) return badRequest('postcode not a valid UK format');
   if (!email || !EMAIL_RE.test(email.trim())) return badRequest('email invalid');
@@ -182,7 +177,6 @@ export async function handleBuyerApply(payload, meta = {}) {
   if (!phone || typeof phone !== 'string') return badRequest('phone required');
   if (!Array.isArray(niches) || niches.length === 0) return badRequest('niches required');
   if (niches.some(n => !VALID_NICHES.has(n))) return badRequest('one or more niches invalid');
-  if (niches.length !== 1 || niches[0] !== LAUNCH.niche) return badRequest('Garden partner applications only during this launch.');
   if (!Array.isArray(postcodes) || postcodes.length === 0) return badRequest('postcodes required');
   if (typeof daily_cap !== 'number' || daily_cap < 1 || daily_cap > 50) return badRequest('daily_cap must be 1-50');
   if (!Array.isArray(tiers) || tiers.length === 0) return badRequest('tiers required');
@@ -204,7 +198,7 @@ export async function handleBuyerApply(payload, meta = {}) {
     .filter(Boolean)
     .filter((p, i, arr) => arr.indexOf(p) === i); // dedupe
 
-  if (cleanPostcodes.length === 0 || cleanPostcodes.some(p => !isLaunchOutward(p))) return badRequest('Partner coverage must use BS outward postcode areas.');
+  if (cleanPostcodes.length === 0 || cleanPostcodes.some(p => !isLaunchOutward(p))) return badRequest('Partner coverage must use UK outward postcode areas.');
 
   const application = {
     id: buyerId,
