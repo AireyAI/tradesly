@@ -1,0 +1,28 @@
+# Tradesly Cloudflare Worker config — LOCAL, gitignored (contains KV namespace id).
+# Source-of-truth template is wrangler.toml.example.
+
+name = "tradesly-intake"
+main = "worker.mjs"
+compatibility_date = "2026-05-13"
+
+# Routes to attach this Worker to. Worker handles /api/* and /pitch*
+# (the personalised buyer-pitch landing page). Everything else falls
+# through to Cloudflare Pages serving the static site.
+routes = [
+  { pattern = "tradesly.co.uk/api/*", zone_name = "tradesly.co.uk" },
+  { pattern = "tradesly.co.uk/pitch*", zone_name = "tradesly.co.uk" }
+]
+
+# Workers KV namespace for storing captured leads + buyer applications.
+# id below is filled in by `wrangler kv namespace create TRADESLY_KV` during deploy.
+[[kv_namespaces]]
+binding = "TRADESLY_KV"
+id = "29db16b4f4864a799e04d7b63faa7405"
+
+# Secrets (set via `wrangler secret put NAME`):
+#   TG_BOT_TOKEN  — Telegram bot token (@AireyAIsitebot)
+#   TG_CHAT_ID    — Telegram chat ID (1522022288)
+#   ADMIN_PASSWORD — for /admin/ basic auth (if admin served via worker; otherwise set on Pages)
+
+[observability]
+enabled = true
